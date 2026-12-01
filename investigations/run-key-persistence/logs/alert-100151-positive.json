@@ -1,0 +1,80 @@
+{
+  "input": {
+    "type": "log"
+  },
+  "agent": {
+    "ip": "192.168.56.108",
+    "name": "windows2",
+    "id": "003"
+  },
+  "manager": {
+    "name": "LAB2"
+  },
+  "data": {
+    "win": {
+      "eventdata": {
+        "image": "C:\\\\Windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe",
+        "targetObject": "HKU\\\\S-1-5-21-2486781078-3099850290-3773521171-500\\\\SOFTWARE\\\\Microsoft\\\\Windows\\\\CurrentVersion\\\\Run\\\\OneDriveUpdate",
+        "processGuid": "{b26dae40-84ac-6b0e-8601-000000001600}",
+        "processId": "5636",
+        "utcTime": "2026-12-01 15:32:15.177",
+        "details": "powershell.exe -w hidden -c whoami",
+        "eventType": "SetValue",
+        "user": "CORP\\\\Administrador"
+      },
+      "system": {
+        "eventID": "13",
+        "keywords": "0x8000000000000000",
+        "providerGuid": "{5770385f-c22a-43e0-bf4c-06f5698ffbd9}",
+        "level": "4",
+        "channel": "Microsoft-Windows-Sysmon/Operational",
+        "opcode": "0",
+        "message": "\"Registry value set:\r\nRuleName: -\r\nEventType: SetValue\r\nUtcTime: 2026-12-01 15:32:15.177\r\nProcessGuid: {b26dae40-84ac-6b0e-8601-000000001600}\r\nProcessId: 5636\r\nImage: C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\r\nTargetObject: HKU\\S-1-5-21-2486781078-3099850290-3773521171-500\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run\\OneDriveUpdate\r\nDetails: powershell.exe -w hidden -c whoami\r\nUser: CORP\\Administrador\"",
+        "version": "2",
+        "systemTime": "2026-12-01T15:32:15.1934709Z",
+        "eventRecordID": "12372",
+        "threadID": "3320",
+        "computer": "DESKTOP-VR0EOHC.corp.local",
+        "task": "13",
+        "processID": "1696",
+        "severityValue": "INFORMATION",
+        "providerName": "Microsoft-Windows-Sysmon"
+      }
+    }
+  },
+  "rule": {
+    "firedtimes": 1,
+    "mail": true,
+    "level": 13,
+    "description": "Suspicious Run key persistence: HKU\\\\S-1-5-21-2486781078-3099850290-3773521171-500\\\\SOFTWARE\\\\Microsoft\\\\Windows\\\\CurrentVersion\\\\Run\\\\OneDriveUpdate -> powershell.exe -w hidden -c whoami",
+    "groups": [
+      "local",
+      "windows",
+      "sysmon",
+      "persistence"
+    ],
+    "mitre": {
+      "technique": [
+        "Registry Run Keys / Startup Folder",
+        "Command and Scripting Interpreter"
+      ],
+      "id": [
+        "T1547.001",
+        "T1059"
+      ],
+      "tactic": [
+        "Persistence",
+        "Privilege Escalation",
+        "Execution"
+      ]
+    },
+    "id": "100151"
+  },
+  "location": "EventChannel",
+  "decoder": {
+    "name": "windows_eventchannel"
+  },
+  "id": "1796138857.43757544",
+  "full_log": "{\"win\":{\"system\":{\"providerName\":\"Microsoft-Windows-Sysmon\",\"providerGuid\":\"{5770385f-c22a-43e0-bf4c-06f5698ffbd9}\",\"eventID\":\"13\",\"version\":\"2\",\"level\":\"4\",\"task\":\"13\",\"opcode\":\"0\",\"keywords\":\"0x8000000000000000\",\"systemTime\":\"2026-12-01T15:32:15.1934709Z\",\"eventRecordID\":\"12372\",\"processID\":\"1696\",\"threadID\":\"3320\",\"channel\":\"Microsoft-Windows-Sysmon/Operational\",\"computer\":\"DESKTOP-VR0EOHC.corp.local\",\"severityValue\":\"INFORMATION\",\"message\":\"\\\"Registry value set:\\r\\nRuleName: -\\r\\nEventType: SetValue\\r\\nUtcTime: 2026-12-01 15:32:15.177\\r\\nProcessGuid: {b26dae40-84ac-6b0e-8601-000000001600}\\r\\nProcessId: 5636\\r\\nImage: C:\\\\Windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\\r\\nTargetObject: HKU\\\\S-1-5-21-2486781078-3099850290-3773521171-500\\\\SOFTWARE\\\\Microsoft\\\\Windows\\\\CurrentVersion\\\\Run\\\\OneDriveUpdate\\r\\nDetails: powershell.exe -w hidden -c whoami\\r\\nUser: CORP\\\\Administrador\\\"\"},\"eventdata\":{\"eventType\":\"SetValue\",\"utcTime\":\"2026-12-01 15:32:15.177\",\"processGuid\":\"{b26dae40-84ac-6b0e-8601-000000001600}\",\"processId\":\"5636\",\"image\":\"C:\\\\\\\\Windows\\\\\\\\System32\\\\\\\\WindowsPowerShell\\\\\\\\v1.0\\\\\\\\powershell.exe\",\"targetObject\":\"HKU\\\\\\\\S-1-5-21-2486781078-3099850290-3773521171-500\\\\\\\\SOFTWARE\\\\\\\\Microsoft\\\\\\\\Windows\\\\\\\\CurrentVersion\\\\\\\\Run\\\\\\\\OneDriveUpdate\",\"details\":\"powershell.exe -w hidden -c whoami\",\"user\":\"CORP\\\\\\\\Administrador\"}}}",
+  "timestamp": "2026-12-01T15:27:37.017+0000"
+}

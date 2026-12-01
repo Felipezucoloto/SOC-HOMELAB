@@ -126,6 +126,7 @@ Kali Linux is used for controlled security testing and attack simulation.
 | [Windows Event Log Clearing](investigations/log-clearing/README.md) | Windows 10 endpoint | Native rules rated log clearing at level 5; escalated Security and PowerShell/Sysmon log clearing to level 12 with positive and negative tests | T1070.001 |
 | [Scheduled Task Persistence](investigations/scheduled-task-persistence/README.md) | Windows 10 endpoint | Hidden PowerShell task running as SYSTEM at logon detected at level 13 (native: level 4); legitimate task not escalated | T1053.005, T1059.001 |
 | [Malicious Service Installation](investigations/service-persistence/README.md) | Windows 10 endpoint | Fake "WinDefendHelper" service running hidden PowerShell detected at level 13 (native: level 5); user-writable path detected; System32 binary not escalated | T1543.003, T1059 |
+| [Registry Run Key Persistence](investigations/run-key-persistence/README.md) | Windows 10 endpoint (Sysmon) | Fake "OneDriveUpdate" Run key launching hidden PowerShell detected at level 13; required fixing the Sysmon config and handling doubled backslashes in decoded fields | T1547.001, T1059 |
 
 ## 🛠️ Detections
 
