@@ -123,6 +123,7 @@ Kali Linux is used for controlled security testing and attack simulation.
 | [Windows / AD Brute Force](investigations/windows-ad-brute-force/README.md) | Domain Controller (SMB) | 30 failed logons followed by a successful logon from the same source 38 seconds later — likely compromised credential | T1110.001, T1078.002 |
 | [PowerShell Invoke-Expression](investigations/powershell-invoke-expression/README.md) | Windows 10 endpoint (Script Block Logging) | Custom rule detecting `Invoke-Expression` in 4104 events; root cause analysis of a broken telemetry pipeline (native parent rule never matched) | T1059.001 |
 | [New Account Added to Domain Admins](investigations/ad-privileged-account-creation/README.md) | Domain Controller (Security log) | Correlation of account creation (4720) and Domain Admins membership (4728) by the same operator within 10 minutes; native coverage checked first | T1136.002, T1098 |
+| [Windows Event Log Clearing](investigations/log-clearing/README.md) | Windows 10 endpoint | Native rules rated log clearing at level 5; escalated Security and PowerShell/Sysmon log clearing to level 12 with positive and negative tests | T1070.001 |
 
 ## 🛠️ Detections
 

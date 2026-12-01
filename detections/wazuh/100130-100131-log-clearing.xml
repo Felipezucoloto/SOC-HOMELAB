@@ -1,0 +1,29 @@
+<!--
+  100130 / 100131 — Windows event log clearing
+  MITRE ATT&CK: T1070.001 (Indicator Removal: Clear Windows Event Logs)
+  Tested: 2026-12-01 — result: Detected (agent windows2); negative case (Application log) not escalated
+
+  Native coverage: 63103 (1102, Security log cleared) and 63104 (104, other log cleared), both level 5.
+  - 100130 escalates any Security log clearing to level 12.
+  - 100131 escalates clearing of logs attackers target to hide execution (PowerShell, Sysmon).
+-->
+<group name="local,windows,log_clearing,">
+
+  <rule id="100130" level="12">
+    <if_sid>63103</if_sid>
+    <description>Security audit log cleared on $(win.system.computer) by $(win.logFileCleared.subjectUserName)</description>
+    <mitre>
+      <id>T1070.001</id>
+    </mitre>
+  </rule>
+
+  <rule id="100131" level="12">
+    <if_sid>63104</if_sid>
+    <field name="win.logFileCleared.channel" type="pcre2">(?i)(PowerShell|Sysmon)</field>
+    <description>Security-relevant log cleared ($(win.logFileCleared.channel)) on $(win.system.computer) by $(win.logFileCleared.subjectUserName)</description>
+    <mitre>
+      <id>T1070.001</id>
+    </mitre>
+  </rule>
+
+</group>
