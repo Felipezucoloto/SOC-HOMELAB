@@ -98,14 +98,26 @@ sudo grep -rn -A10 'id="91816"' /var/ossec/ruleset/rules/
 
 ## 6. False Positives and Tuning
 
-`Invoke-Expression` is also used by legitimate administration scripts and installers. The current rule fires on any use of it.
+`Invoke-Expression` alone is common in legitimate administration scripts and installers. The detection was split into two tiers:
 
-| Possible false positive | Tuning plan |
-|---|---|
-| Admin scripts, installers, configuration tools using `IEX` | Raise severity only when combined with decoding/download patterns (`FromBase64String`, `DownloadString`, `Net.WebClient`) |
-| Internal tooling | Allow-list known script paths or signed scripts |
+| Rule | Level | Logic | Purpose |
+|---|---|---|---|
+| [100111](../../detections/wazuh/100111-powershell-invoke-expression.xml) | 6 | Any `Invoke-Expression` / `IEX` in a 4104 script block | Informational — context for hunting |
+| [100112](../../detections/wazuh/100112-powershell-iex-decode-download.xml) | 12 | `IEX` **and** decoding/download (`FromBase64String`, `DownloadString`, `Net.WebClient`, `Invoke-WebRequest`) in the same block | Alert — attacker pattern |
 
-**Status:** tuning in progress.
+### Validation
+
+| Test | Command | Expected | Observed |
+|---|---|---|---|
+| Benign | `Invoke-Expression "Get-Date"` | 100111 (level 6) | ✅ 100111 |
+| Malicious (simulated) | Base64-encode `whoami`, decode and run with `Invoke-Expression` | 100112 (level 12) | ✅ 100112 |
+
+**Evidence:** [`evidence/02-wazuh-alert-100112.png`](evidence/02-wazuh-alert-100112.png)
+
+### Issues found while tuning
+
+1. The malicious test first landed on native rule **91809** ("Base64 decoding method"), not on 100112. Native 91809 is a sibling of 100111, and siblings are first-match, so 100112 (child of 100111 only) never saw the event. **Fix:** `<if_sid>100111, 91809</if_sid>`.
+2. The fix still did not work because the rule ID **100112 was defined twice** in `local_rules.xml`. Wazuh keeps only the first occurrence (the old version). **Fix:** removed the old block; `wazuh-analysisd -t` now runs clean.
 
 ## 7. MITRE ATT&CK Mapping
 

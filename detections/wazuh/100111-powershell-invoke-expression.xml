@@ -11,7 +11,7 @@
 -->
 <group name="local,windows,powershell,">
 
-  <rule id="100111" level="12">
+  <rule id="100111" level="6">
     <if_sid>91801, 91802</if_sid>
     <field name="win.system.eventID">^4104$</field>
     <field name="win.eventdata.scriptBlockText" type="pcre2">(?i)(Invoke-Expression|\bIEX\b)</field>
