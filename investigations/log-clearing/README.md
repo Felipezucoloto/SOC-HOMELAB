@@ -43,7 +43,7 @@ wevtutil cl Application                                 # generates 104 (negativ
 | Clear PowerShell/Operational | 100131 | ✅ 100131 (level 12) |
 | Clear Application (negative) | 63104 only | ✅ 63104 (level 5) |
 
-**Logs:** [`logs/alerts-log-clearing.json`](logs/alerts-log-clearing.json)
+**Logs (excerpt, relevant fields):** [`logs/alerts-log-clearing.json`](logs/alerts-log-clearing.json)
 
 ## 7. Event Analysis
 

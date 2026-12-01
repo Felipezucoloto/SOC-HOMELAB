@@ -1,0 +1,32 @@
+<!--
+  100160 / 100161 — Suspicious Windows service installation (persistence)
+  MITRE ATT&CK: T1543.003 (Windows Service), T1059 (Command and Scripting Interpreter)
+  Log source: System 7045 (Service Control Manager)
+  Tested: 2026-12-01 — 100160 (level 13), 100161 (level 10); negative (System32 binary): native 61138 only
+
+  Native rule 61138 "New Windows Service Created" is level 5 for every service.
+  - 100160: the service image path runs a script interpreter (cmd /c, powershell, mshta, rundll32...).
+  - 100161: the service binary lives in a user-writable directory.
+-->
+<group name="local,windows,persistence,">
+
+  <rule id="100160" level="13">
+    <if_sid>61138</if_sid>
+    <field name="win.eventdata.imagePath" type="pcre2">(?i)(cmd(\.exe)?\s+/c|powershell|pwsh|mshta|rundll32|regsvr32|wscript|cscript)</field>
+    <description>Service installed running a script interpreter: $(win.eventdata.serviceName) -> $(win.eventdata.imagePath)</description>
+    <mitre>
+      <id>T1543.003</id>
+      <id>T1059</id>
+    </mitre>
+  </rule>
+
+  <rule id="100161" level="10">
+    <if_sid>61138</if_sid>
+    <field name="win.eventdata.imagePath" type="pcre2">(?i)\\(Users|Temp|AppData|ProgramData)\\</field>
+    <description>Service installed from a user-writable path: $(win.eventdata.serviceName) -> $(win.eventdata.imagePath)</description>
+    <mitre>
+      <id>T1543.003</id>
+    </mitre>
+  </rule>
+
+</group>
