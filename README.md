@@ -121,6 +121,7 @@ Kali Linux is used for controlled security testing and attack simulation.
 |---|---|---|---|
 | [SSH Brute Force](investigations/brute-force/README.md) | Ubuntu Server (SSH) | 3,144 authentication failures from a single source, detected by native Wazuh rules | T1110.001 |
 | [Windows / AD Brute Force](investigations/windows-ad-brute-force/README.md) | Domain Controller (SMB) | 30 failed logons followed by a successful logon from the same source 38 seconds later — likely compromised credential | T1110.001, T1078.002 |
+| [PowerShell Invoke-Expression](investigations/powershell-invoke-expression/README.md) | Windows 10 endpoint (Script Block Logging) | Custom rule detecting `Invoke-Expression` in 4104 events; root cause analysis of a broken telemetry pipeline (native parent rule never matched) | T1059.001 |
 
 ## 🛠️ Detections
 

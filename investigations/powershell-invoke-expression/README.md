@@ -1,0 +1,116 @@
+# PowerShell Invoke-Expression Detection
+
+## 1. Overview
+
+This case documents building a detection for PowerShell code executed through `Invoke-Expression` (`IEX`), a technique widely used by attackers to run code that is downloaded or decoded at runtime.
+
+The detection is based on **PowerShell Script Block Logging (Event ID 4104)**, which records the actual code executed — even when it was obfuscated or encoded before execution.
+
+Most of the work was not writing the rule, but **finding where the telemetry pipeline was broken**. That troubleshooting is documented in detail below.
+
+## 2. Lab Environment
+
+| Component | Description |
+|---|---|
+| SIEM | Wazuh 4.14.10 (manager `LAB2`, `192.168.56.20`) |
+| Endpoint | Windows 10 `DESKTOP-VR0EOHC.corp.local` (Wazuh agent `windows2`), domain `CORP.LOCAL` |
+| Log source | `Microsoft-Windows-PowerShell/Operational` — Event ID 4104 |
+| Custom rule | [`100111`](../../detections/wazuh/100111-powershell-invoke-expression.xml) |
+
+## 3. Simulation
+
+Harmless commands reproducing the attacker pattern were executed on the endpoint:
+
+```powershell
+# Simple Invoke-Expression
+Invoke-Expression "whoami"
+
+# Attacker-like pattern: decode Base64 and execute
+$c = [Convert]::ToBase64String([Text.Encoding]::Unicode.GetBytes('Write-Output "soc-lab-test"; whoami'))
+Invoke-Expression ([Text.Encoding]::Unicode.GetString([Convert]::FromBase64String($c)))
+```
+
+## 4. Detection
+
+| Field | Value |
+|---|---|
+| Rule ID | 100111 |
+| Level | 12 |
+| Parent rules | 91801 (PowerShell/Operational channel), 91802 |
+| Conditions | `win.system.eventID` = 4104 and `scriptBlockText` contains `Invoke-Expression` or `IEX` |
+| MITRE | T1059.001 — PowerShell |
+
+Alert generated on `windows2`:
+
+- `rule.description`: *PowerShell script block using Invoke-Expression: Invoke-Expression "whoami"*
+- `data.win.system.severityValue`: `VERBOSE`
+- `data.win.eventdata.scriptBlockText`: `Invoke-Expression "whoami"`
+
+**Evidence:** [`evidence/01-wazuh-alert-100111.png`](evidence/01-wazuh-alert-100111.png)
+
+## 5. Troubleshooting — finding where the pipeline broke
+
+The detection only worked after checking each stage of the pipeline:
+
+```
+1. Windows generates the event   → Event Viewer
+2. Agent reads the channel       → agent ossec.conf <localfile>
+3. Agent sends to the manager    → TCP 1514
+4. Manager receives/decodes      → archives.json (logall_json)
+5. Rules evaluate                → rule tree (parent → children)
+6. Alert if level > 0            → alerts.json
+7. Indexer → Dashboard           → Discover
+```
+
+| # | Symptom | Root cause (stage) | Fix |
+|---|---|---|---|
+| 1 | No 4104 events at all | Script Block Logging disabled (**stage 1**) | Enabled `EnableScriptBlockLogging` |
+| 2 | Agent never read the channel | `<localfile>` was added in a second `<ossec_config>` block, ignored by the Windows agent (**stage 2**) | Moved it inside the main block; confirmed `Analyzing event log: 'Microsoft-Windows-PowerShell/Operational'` in the agent log |
+| 3 | Events arrived (seen in `archives.json`) but no custom rule fired — not even a catch-all debug rule | Native parent rule **91802** requires `win.eventdata.ScriptBlockId` (capital S), but the decoder outputs `scriptBlockId`. Field names are case-sensitive, so 91802 never matched and **none of its children were evaluated** (**stage 5**) | Attached the custom rule to **91801** (channel-level rule), which matches |
+| 4 | Earlier 4104 alerts were misleading | They came from native rule 91816 (environment variable queries), not from the test command | Always confirm the event in `archives.json` before trusting an alert |
+
+### Key commands used
+
+```bash
+# Which agents are connected
+sudo /var/ossec/bin/agent_control -l
+
+# Did any PowerShell event reach the manager? (requires logall_json)
+sudo grep 'PowerShell/Operational' /var/ossec/logs/archives/archives.json \
+  | jq -r '.agent.name + " | eventID " + .data.win.system.eventID' | sort | uniq -c
+
+# How Wazuh decoded the 4104 fields
+sudo grep 'PowerShell/Operational' /var/ossec/logs/archives/archives.json \
+  | jq -c 'select(.data.win.system.eventID=="4104") | {fields: (.data.win.eventdata | keys)}' | tail -3
+
+# How a native rule is written
+sudo grep -rn -A10 'id="91816"' /var/ossec/ruleset/rules/
+```
+
+### Lessons learned
+
+- **Diagnose by pipeline stage, not by rewriting the rule.** Every failure here was in a different stage.
+- **Discover only shows alerts.** Events matching level-0 rules are processed and silently dropped.
+- **Validate the parent rule against the real event** before writing a child rule. A parent that never matches silently disables everything under it.
+- `archives.json` (`logall_json`) is the source of truth for what the manager receives — enable it only while debugging.
+
+## 6. False Positives and Tuning
+
+`Invoke-Expression` is also used by legitimate administration scripts and installers. The current rule fires on any use of it.
+
+| Possible false positive | Tuning plan |
+|---|---|
+| Admin scripts, installers, configuration tools using `IEX` | Raise severity only when combined with decoding/download patterns (`FromBase64String`, `DownloadString`, `Net.WebClient`) |
+| Internal tooling | Allow-list known script paths or signed scripts |
+
+**Status:** tuning in progress.
+
+## 7. MITRE ATT&CK Mapping
+
+- **T1059.001 – Command and Scripting Interpreter: PowerShell**
+
+## 8. Conclusion
+
+The detection is working end-to-end on Script Block Logging events. The main outcome of this exercise was a repeatable method for debugging detections: identify which pipeline stage failed, prove it with data, and only then change the rule.
+
+All activities were performed in an isolated and authorized lab environment.

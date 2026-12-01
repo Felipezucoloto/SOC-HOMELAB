@@ -1,0 +1,26 @@
+<!--
+  100111 — PowerShell script block using Invoke-Expression
+  MITRE ATT&CK: T1059.001 (PowerShell)
+  Log source: Microsoft-Windows-PowerShell/Operational, Event ID 4104 (Script Block Logging)
+  Target file on the manager: /var/ossec/etc/rules/local_rules.xml
+  Tested: 2026-12-01 — result: Detected (agent windows2)
+
+  Why if_sid 91801 (and not only 91802):
+  the native rule 91802 requires the field win.eventdata.ScriptBlockId (capital S),
+  but the windows_eventchannel decoder outputs win.eventdata.scriptBlockId.
+  Field names are case-sensitive, so 91802 never matched and none of its
+  children were evaluated. 91801 matches on win.system.channel and works.
+-->
+<group name="local,windows,powershell,">
+
+  <rule id="100111" level="12">
+    <if_sid>91801, 91802</if_sid>
+    <field name="win.system.eventID">^4104$</field>
+    <field name="win.eventdata.scriptBlockText" type="pcre2">(?i)(Invoke-Expression|\bIEX\b)</field>
+    <description>PowerShell script block using Invoke-Expression: $(win.eventdata.scriptBlockText)</description>
+    <mitre>
+      <id>T1059.001</id>
+    </mitre>
+  </rule>
+
+</group>

@@ -10,3 +10,4 @@ Rules are deployed to `/var/ossec/etc/rules/local_rules.xml` on the Wazuh manage
 |---|---|---|---|---|---|
 | [100100](wazuh/100100-windows-brute-force.xml) | Multiple Windows logon failures from the same source | Windows Security 4625 | T1110 | 🔧 Tuning — events collected, rule not firing yet | [Windows / AD Brute Force](../investigations/windows-ad-brute-force/README.md) |
 | [100101](wazuh/100101-logon-after-failures.xml) | Successful logon after multiple failures from the same source | Windows Security 4625 → 4624 | T1110, T1078 | 🔄 In development (depends on 100100) | [Windows / AD Brute Force](../investigations/windows-ad-brute-force/README.md) |
+| [100111](wazuh/100111-powershell-invoke-expression.xml) | PowerShell script block using Invoke-Expression | PowerShell/Operational 4104 | T1059.001 | ✅ Tested — detected (tuning false positives) | [PowerShell Invoke-Expression](../investigations/powershell-invoke-expression/README.md) |
