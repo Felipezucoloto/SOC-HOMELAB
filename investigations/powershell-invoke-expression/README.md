@@ -65,8 +65,8 @@ The detection only worked after checking each stage of the pipeline:
 | # | Symptom | Root cause (stage) | Fix |
 |---|---|---|---|
 | 1 | No 4104 events at all | Script Block Logging disabled (**stage 1**) | Enabled `EnableScriptBlockLogging` |
-| 2 | Agent never read the channel | `<localfile>` was added in a second `<ossec_config>` block, ignored by the Windows agent (**stage 2**) | Moved it inside the main block; confirmed `Analyzing event log: 'Microsoft-Windows-PowerShell/Operational'` in the agent log |
-| 3 | Events arrived (seen in `archives.json`) but no custom rule fired — not even a catch-all debug rule | Native parent rule **91802** requires `win.eventdata.ScriptBlockId` (capital S), but the decoder outputs `scriptBlockId`. Field names are case-sensitive, so 91802 never matched and **none of its children were evaluated** (**stage 5**) | Attached the custom rule to **91801** (channel-level rule), which matches |
+| 2 | Agent never read the channel — even a catch-all debug rule on 4104 did not fire | `<localfile>` was added in a second `<ossec_config>` block, ignored by the Windows agent (**stage 2**) | Moved it inside the main block; confirmed `Analyzing event log: 'Microsoft-Windows-PowerShell/Operational'` in the agent log |
+| 3 | A custom rule attached to an existing native rule did not fire for events matched by a native sibling | Wazuh evaluates sibling rules in order and **the first one that matches wins**. Events containing `FromBase64String` are taken by native rule 91809, so a custom rule that is only a child of 100111 never sees them (**stage 5**) | Attach the higher-severity rule to both paths (`<if_sid>100111, 91809</if_sid>`) |
 | 4 | Earlier 4104 alerts were misleading | They came from native rule 91816 (environment variable queries), not from the test command | Always confirm the event in `archives.json` before trusting an alert |
 
 ### Key commands used
@@ -91,7 +91,9 @@ sudo grep -rn -A10 'id="91816"' /var/ossec/ruleset/rules/
 
 - **Diagnose by pipeline stage, not by rewriting the rule.** Every failure here was in a different stage.
 - **Discover only shows alerts.** Events matching level-0 rules are processed and silently dropped.
-- **Validate the parent rule against the real event** before writing a child rule. A parent that never matches silently disables everything under it.
+- **Check which rule the real event lands on** (Discover / `alerts.json`) before writing a child rule. Sibling rules are first-match: a native rule can take the event before yours is evaluated.
+- **Run `wazuh-analysisd -t` after every change.** A duplicated rule ID makes Wazuh silently keep only the first occurrence.
+- **Correct your own hypotheses.** An early theory (field-name case mismatch on `ScriptBlockId`) was disproved when native child 91809 fired; the real cause was the agent not forwarding the channel.
 - `archives.json` (`logall_json`) is the source of truth for what the manager receives — enable it only while debugging.
 
 ## 6. False Positives and Tuning

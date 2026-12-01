@@ -5,11 +5,9 @@
   Target file on the manager: /var/ossec/etc/rules/local_rules.xml
   Tested: 2026-12-01 — result: Detected (agent windows2)
 
-  Why if_sid 91801 (and not only 91802):
-  the native rule 91802 requires the field win.eventdata.ScriptBlockId (capital S),
-  but the windows_eventchannel decoder outputs win.eventdata.scriptBlockId.
-  Field names are case-sensitive, so 91802 never matched and none of its
-  children were evaluated. 91801 matches on win.system.channel and works.
+  Parent rules: 91801 (PowerShell/Operational channel) and 91802 (script block group).
+  Note: events containing FromBase64String are taken first by native rule 91809
+  (sibling, first match wins); those are covered by rule 100112.
 -->
 <group name="local,windows,powershell,">
 
