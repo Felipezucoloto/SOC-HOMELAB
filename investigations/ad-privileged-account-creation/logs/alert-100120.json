@@ -1,0 +1,79 @@
+{
+  "input": {
+    "type": "log"
+  },
+  "agent": {
+    "ip": "192.168.56.107",
+    "name": "AD",
+    "id": "002"
+  },
+  "manager": {
+    "name": "LAB2"
+  },
+  "data": {
+    "win": {
+      "eventdata": {
+        "subjectLogonId": "0x15e880f",
+        "targetUserName": "Administradores do Domínio",
+        "memberSid": "S-1-5-21-2486781078-3099850290-3773521171-1111",
+        "subjectUserSid": "S-1-5-21-2486781078-3099850290-3773521171-500",
+        "subjectDomainName": "CORP",
+        "memberName": "CN=svc.backup3,CN=Users,DC=corp,DC=local",
+        "targetDomainName": "CORP",
+        "targetSid": "S-1-5-21-2486781078-3099850290-3773521171-512",
+        "subjectUserName": "administrador"
+      },
+      "system": {
+        "eventID": "4728",
+        "keywords": "0x8020000000000000",
+        "providerGuid": "{54849625-5478-4994-a5ba-3e3b0328c30d}",
+        "level": "0",
+        "channel": "Security",
+        "opcode": "0",
+        "message": "\"Um membro foi adicionado a um grupo global com segurança habilitada.\r\n\r\nAssunto:\r\n\tIdentificação de Segurança:\t\tS-1-5-21-2486781078-3099850290-3773521171-500\r\n\tNome da Conta:\t\tadministrador\r\n\tDomínio da Conta:\t\tCORP\r\n\tIdentificação de Logon:\t\t0x15E880F\r\n\r\nMembro:\r\n\tIdentificação de Segurança:\t\tS-1-5-21-2486781078-3099850290-3773521171-1111\r\n\tNome da Conta:\t\tCN=svc.backup3,CN=Users,DC=corp,DC=local\r\n\r\nGrupo:\r\n\tIdentificação de Segurança:\t\tS-1-5-21-2486781078-3099850290-3773521171-512\r\n\tNome do Grupo:\t\tAdministradores do Domínio\r\n\tDomínio do Grupo:\t\tCORP\r\n\r\nInformações Adicionais:\r\n\tPrivilégios:\t\t-\"",
+        "version": "0",
+        "systemTime": "2026-12-01T09:07:27.2656673Z",
+        "eventRecordID": "50838",
+        "threadID": "3360",
+        "computer": "DC-01.corp.local",
+        "task": "13826",
+        "processID": "816",
+        "severityValue": "AUDIT_SUCCESS",
+        "providerName": "Microsoft-Windows-Security-Auditing"
+      }
+    }
+  },
+  "rule": {
+    "firedtimes": 1,
+    "mail": true,
+    "level": 14,
+    "description": "New account added to Domain Admins shortly after creation by administrador: CN=svc.backup3,CN=Users,DC=corp,DC=local",
+    "groups": [
+      "local",
+      "windows",
+      "account"
+    ],
+    "mitre": {
+      "technique": [
+        "Domain Account",
+        "Account Manipulation"
+      ],
+      "id": [
+        "T1136.002",
+        "T1098"
+      ],
+      "tactic": [
+        "Persistence"
+      ]
+    },
+    "id": "100120",
+    "frequency": 2
+  },
+  "location": "EventChannel",
+  "decoder": {
+    "name": "windows_eventchannel"
+  },
+  "id": "1796116049.22453439",
+  "full_log": "{\"win\":{\"system\":{\"providerName\":\"Microsoft-Windows-Security-Auditing\",\"providerGuid\":\"{54849625-5478-4994-a5ba-3e3b0328c30d}\",\"eventID\":\"4728\",\"version\":\"0\",\"level\":\"0\",\"task\":\"13826\",\"opcode\":\"0\",\"keywords\":\"0x8020000000000000\",\"systemTime\":\"2026-12-01T09:07:27.2656673Z\",\"eventRecordID\":\"50838\",\"processID\":\"816\",\"threadID\":\"3360\",\"channel\":\"Security\",\"computer\":\"DC-01.corp.local\",\"severityValue\":\"AUDIT_SUCCESS\",\"message\":\"\\\"Um membro foi adicionado a um grupo global com segurança habilitada.\\r\\n\\r\\nAssunto:\\r\\n\\tIdentificação de Segurança:\\t\\tS-1-5-21-2486781078-3099850290-3773521171-500\\r\\n\\tNome da Conta:\\t\\tadministrador\\r\\n\\tDomínio da Conta:\\t\\tCORP\\r\\n\\tIdentificação de Logon:\\t\\t0x15E880F\\r\\n\\r\\nMembro:\\r\\n\\tIdentificação de Segurança:\\t\\tS-1-5-21-2486781078-3099850290-3773521171-1111\\r\\n\\tNome da Conta:\\t\\tCN=svc.backup3,CN=Users,DC=corp,DC=local\\r\\n\\r\\nGrupo:\\r\\n\\tIdentificação de Segurança:\\t\\tS-1-5-21-2486781078-3099850290-3773521171-512\\r\\n\\tNome do Grupo:\\t\\tAdministradores do Domínio\\r\\n\\tDomínio do Grupo:\\t\\tCORP\\r\\n\\r\\nInformações Adicionais:\\r\\n\\tPrivilégios:\\t\\t-\\\"\"},\"eventdata\":{\"memberName\":\"CN=svc.backup3,CN=Users,DC=corp,DC=local\",\"memberSid\":\"S-1-5-21-2486781078-3099850290-3773521171-1111\",\"targetUserName\":\"Administradores do Domínio\",\"targetDomainName\":\"CORP\",\"targetSid\":\"S-1-5-21-2486781078-3099850290-3773521171-512\",\"subjectUserSid\":\"S-1-5-21-2486781078-3099850290-3773521171-500\",\"subjectUserName\":\"administrador\",\"subjectDomainName\":\"CORP\",\"subjectLogonId\":\"0x15e880f\"}}}",
+  "timestamp": "2026-12-01T09:07:29.856+0000"
+}
