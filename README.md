@@ -121,6 +121,12 @@ Kali Linux is used for controlled security testing and attack simulation.
 |---|---|---|---|
 | [SSH Brute Force](investigations/brute-force/README.md) | Ubuntu Server (SSH) | 3,144 authentication failures from a single source, detected by native Wazuh rules | T1110.001 |
 | [Windows / AD Brute Force](investigations/windows-ad-brute-force/README.md) | Domain Controller (SMB) | 30 failed logons followed by a successful logon from the same source 38 seconds later — likely compromised credential | T1110.001, T1078.002 |
+| [PowerShell Invoke-Expression](investigations/powershell-invoke-expression/README.md) | Windows 10 endpoint (Script Block Logging) | Custom rule detecting `Invoke-Expression` in 4104 events; root cause analysis of a broken telemetry pipeline (native parent rule never matched) | T1059.001 |
+| [New Account Added to Domain Admins](investigations/ad-privileged-account-creation/README.md) | Domain Controller (Security log) | Correlation of account creation (4720) and Domain Admins membership (4728) by the same operator within 10 minutes; native coverage checked first | T1136.002, T1098 |
+| [Windows Event Log Clearing](investigations/log-clearing/README.md) | Windows 10 endpoint | Native rules rated log clearing at level 5; escalated Security and PowerShell/Sysmon log clearing to level 12 with positive and negative tests | T1070.001 |
+| [Scheduled Task Persistence](investigations/scheduled-task-persistence/README.md) | Windows 10 endpoint | Hidden PowerShell task running as SYSTEM at logon detected at level 13 (native: level 4); legitimate task not escalated | T1053.005, T1059.001 |
+| [Malicious Service Installation](investigations/service-persistence/README.md) | Windows 10 endpoint | Fake "WinDefendHelper" service running hidden PowerShell detected at level 13 (native: level 5); user-writable path detected; System32 binary not escalated | T1543.003, T1059 |
+| [Registry Run Key Persistence](investigations/run-key-persistence/README.md) | Windows 10 endpoint (Sysmon) | Fake "OneDriveUpdate" Run key launching hidden PowerShell detected at level 13; required fixing the Sysmon config and handling doubled backslashes in decoded fields | T1547.001, T1059 |
 
 ## 🛠️ Detections
 

@@ -1,0 +1,24 @@
+<!--
+  100111 — PowerShell script block using Invoke-Expression
+  MITRE ATT&CK: T1059.001 (PowerShell)
+  Log source: Microsoft-Windows-PowerShell/Operational, Event ID 4104 (Script Block Logging)
+  Target file on the manager: /var/ossec/etc/rules/local_rules.xml
+  Tested: 2026-12-01 — result: Detected (agent windows2)
+
+  Parent rules: 91801 (PowerShell/Operational channel) and 91802 (script block group).
+  Note: events containing FromBase64String are taken first by native rule 91809
+  (sibling, first match wins); those are covered by rule 100112.
+-->
+<group name="local,windows,powershell,">
+
+  <rule id="100111" level="6">
+    <if_sid>91801, 91802</if_sid>
+    <field name="win.system.eventID">^4104$</field>
+    <field name="win.eventdata.scriptBlockText" type="pcre2">(?i)(Invoke-Expression|\bIEX\b)</field>
+    <description>PowerShell script block using Invoke-Expression: $(win.eventdata.scriptBlockText)</description>
+    <mitre>
+      <id>T1059.001</id>
+    </mitre>
+  </rule>
+
+</group>

@@ -1,0 +1,27 @@
+<!--
+  100112 — PowerShell Invoke-Expression combined with decoding/download (likely malicious)
+  MITRE ATT&CK: T1059.001, T1140, T1105
+  Log source: Microsoft-Windows-PowerShell/Operational, Event ID 4104
+  Tested: 2026-12-01 — result: Detected (agent windows2)
+
+  Attached to two parents:
+  - 100111 (any Invoke-Expression)
+  - 91809  (native "Powershell script may be using Base64 decoding method")
+  Sibling rules are first-match: script blocks containing FromBase64String are
+  taken by 91809 before 100111 is evaluated, so 100112 must hang on both paths.
+  The two lookaheads require IEX AND decode/download in the same script block.
+-->
+<group name="local,windows,powershell,">
+
+  <rule id="100112" level="12">
+    <if_sid>100111, 91809</if_sid>
+    <field name="win.eventdata.scriptBlockText" type="pcre2">(?is)(?=.*(Invoke-Expression|\bIEX\b))(?=.*(FromBase64String|DownloadString|DownloadFile|Net\.WebClient|Invoke-WebRequest|\biwr\b))</field>
+    <description>PowerShell Invoke-Expression combined with decoding/download (likely malicious): $(win.eventdata.scriptBlockText)</description>
+    <mitre>
+      <id>T1059.001</id>
+      <id>T1140</id>
+      <id>T1105</id>
+    </mitre>
+  </rule>
+
+</group>

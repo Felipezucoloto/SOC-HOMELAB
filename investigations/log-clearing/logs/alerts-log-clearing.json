@@ -1,0 +1,110 @@
+{
+  "_note": "Excerpt of the Wazuh alerts (relevant fields only), transcribed from the Discover JSON view.",
+  "alerts": [
+    {
+      "rule": {
+        "id": "100130",
+        "level": 12,
+        "description": "Security audit log cleared on DESKTOP-VR0EOHC.corp.local by Administrador",
+        "mitre": {
+          "id": [
+            "T1070.001"
+          ]
+        }
+      },
+      "agent": {
+        "id": "003",
+        "name": "windows2",
+        "ip": "192.168.56.108"
+      },
+      "data": {
+        "win": {
+          "system": {
+            "eventID": "1102",
+            "channel": "Security",
+            "computer": "DESKTOP-VR0EOHC.corp.local",
+            "providerName": "Microsoft-Windows-Eventlog",
+            "systemTime": "2026-12-01T09:40:36.6350617Z"
+          },
+          "logFileCleared": {
+            "subjectUserName": "Administrador",
+            "subjectDomainName": "CORP",
+            "subjectLogonId": "0x2a7284",
+            "clientProcessId": "3576"
+          }
+        }
+      },
+      "timestamp": "2026-12-01T09:40:36.738+0000"
+    },
+    {
+      "rule": {
+        "id": "100131",
+        "level": 12,
+        "description": "Security-relevant log cleared (Microsoft-Windows-PowerShell/Operational) on DESKTOP-VR0EOHC.corp.local by Administrador",
+        "mitre": {
+          "id": [
+            "T1070.001"
+          ]
+        }
+      },
+      "agent": {
+        "id": "003",
+        "name": "windows2",
+        "ip": "192.168.56.108"
+      },
+      "data": {
+        "win": {
+          "system": {
+            "eventID": "104",
+            "channel": "System",
+            "computer": "DESKTOP-VR0EOHC.corp.local",
+            "providerName": "Microsoft-Windows-Eventlog",
+            "systemTime": "2026-12-01T09:40:37.3396420Z"
+          },
+          "logFileCleared": {
+            "subjectUserName": "Administrador",
+            "subjectDomainName": "CORP",
+            "channel": "Microsoft-Windows-PowerShell/Operational",
+            "clientProcessId": "7128"
+          }
+        }
+      },
+      "timestamp": "2026-12-01T09:40:37.381+0000"
+    },
+    {
+      "rule": {
+        "id": "63104",
+        "level": 5,
+        "description": "A Windows log file was cleared",
+        "mitre": {
+          "id": [
+            "T1070"
+          ]
+        }
+      },
+      "agent": {
+        "id": "003",
+        "name": "windows2",
+        "ip": "192.168.56.108"
+      },
+      "data": {
+        "win": {
+          "system": {
+            "eventID": "104",
+            "channel": "System",
+            "computer": "DESKTOP-VR0EOHC.corp.local",
+            "providerName": "Microsoft-Windows-Eventlog",
+            "systemTime": "2026-12-01T09:43:19.3671970Z"
+          },
+          "logFileCleared": {
+            "subjectUserName": "Administrador",
+            "subjectDomainName": "CORP",
+            "channel": "Application",
+            "clientProcessId": "7384"
+          }
+        }
+      },
+      "timestamp": "2026-12-01T09:43:19.442+0000"
+    }
+  ]
+}

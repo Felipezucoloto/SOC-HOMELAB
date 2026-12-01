@@ -1,0 +1,34 @@
+<!--
+  100140 / 100141 — Suspicious scheduled task creation (persistence)
+  MITRE ATT&CK: T1053.005 (Scheduled Task), T1059.001 (PowerShell)
+  Log source: Windows Security 4698 (requires audit subcategory "Other Object Access Events",
+  GUID {0CCE9227-69AE-11D9-BED3-505054503030})
+  Tested: 2026-12-01 — positive: 100141 (level 13); negative (notepad task): native 60228 only
+
+  Native rule 60228 "A scheduled task was created" is level 4 for every task.
+  - 100140: the task runs a script interpreter / LOLBin.
+  - 100141: and it uses hiding, encoding or download arguments.
+  Note: taskContent arrives HTML-escaped (&lt;Command&gt;...), so the patterns match plain words.
+-->
+<group name="local,windows,persistence,">
+
+  <rule id="100140" level="10">
+    <if_sid>60228</if_sid>
+    <field name="win.eventdata.taskContent" type="pcre2">(?i)(powershell|pwsh|cmd\.exe|mshta|rundll32|regsvr32|wscript|cscript|certutil|bitsadmin)</field>
+    <description>Scheduled task created running a script interpreter/LOLBin: $(win.eventdata.taskName) by $(win.eventdata.subjectUserName)</description>
+    <mitre>
+      <id>T1053.005</id>
+    </mitre>
+  </rule>
+
+  <rule id="100141" level="13">
+    <if_sid>100140</if_sid>
+    <field name="win.eventdata.taskContent" type="pcre2">(?i)(-w(indowstyle)?\s+hidden|-enc(odedcommand)?\s|-ep\s+bypass|executionpolicy\s+bypass|downloadstring|invoke-webrequest|https?://)</field>
+    <description>Suspicious scheduled task (hidden/encoded/download): $(win.eventdata.taskName) by $(win.eventdata.subjectUserName)</description>
+    <mitre>
+      <id>T1053.005</id>
+      <id>T1059.001</id>
+    </mitre>
+  </rule>
+
+</group>

@@ -1,0 +1,135 @@
+{
+  "_note": "Excerpt of the Wazuh alerts (relevant fields only), transcribed from the Discover JSON view.",
+  "alerts": [
+    {
+      "agent": {
+        "id": "003",
+        "name": "windows2",
+        "ip": "192.168.56.108"
+      },
+      "manager": {
+        "name": "LAB2"
+      },
+      "decoder": {
+        "name": "windows_eventchannel"
+      },
+      "location": "EventChannel",
+      "timestamp": "2026-12-01T11:38:37.678+0000",
+      "rule": {
+        "id": "100160",
+        "level": 13,
+        "description": "Service installed running a script interpreter: WinDefendHelper -> cmd.exe /c powershell -w hidden -c whoami",
+        "mitre": {
+          "id": [
+            "T1543.003",
+            "T1059"
+          ]
+        }
+      },
+      "data": {
+        "win": {
+          "system": {
+            "eventID": "7045",
+            "channel": "System",
+            "providerName": "Service Control Manager",
+            "computer": "DESKTOP-VR0EOHC.corp.local",
+            "eventRecordID": "1935"
+          },
+          "eventdata": {
+            "serviceName": "WinDefendHelper",
+            "imagePath": "cmd.exe /c powershell -w hidden -c whoami",
+            "accountName": "LocalSystem",
+            "startType": "iniciar demanda",
+            "serviceType": "serviço de modo de usuário"
+          }
+        }
+      }
+    },
+    {
+      "agent": {
+        "id": "003",
+        "name": "windows2",
+        "ip": "192.168.56.108"
+      },
+      "manager": {
+        "name": "LAB2"
+      },
+      "decoder": {
+        "name": "windows_eventchannel"
+      },
+      "location": "EventChannel",
+      "timestamp": "2026-12-01T11:38:37.702+0000",
+      "rule": {
+        "id": "100161",
+        "level": 10,
+        "description": "Service installed from a user-writable path: UpdaterSvc -> C:\\Users\\Public\\updater.exe",
+        "mitre": {
+          "id": [
+            "T1543.003"
+          ]
+        }
+      },
+      "data": {
+        "win": {
+          "system": {
+            "eventID": "7045",
+            "channel": "System",
+            "providerName": "Service Control Manager",
+            "computer": "DESKTOP-VR0EOHC.corp.local",
+            "eventRecordID": "1936"
+          },
+          "eventdata": {
+            "serviceName": "UpdaterSvc",
+            "imagePath": "C:\\Users\\Public\\updater.exe",
+            "accountName": "LocalSystem",
+            "startType": "iniciar demanda",
+            "serviceType": "serviço de modo de usuário"
+          }
+        }
+      }
+    },
+    {
+      "agent": {
+        "id": "003",
+        "name": "windows2",
+        "ip": "192.168.56.108"
+      },
+      "manager": {
+        "name": "LAB2"
+      },
+      "decoder": {
+        "name": "windows_eventchannel"
+      },
+      "location": "EventChannel",
+      "timestamp": "2026-12-01T11:38:37.723+0000",
+      "rule": {
+        "id": "61138",
+        "level": 5,
+        "description": "New Windows Service Created",
+        "mitre": {
+          "id": [
+            "T1543.003"
+          ]
+        }
+      },
+      "data": {
+        "win": {
+          "system": {
+            "eventID": "7045",
+            "channel": "System",
+            "providerName": "Service Control Manager",
+            "computer": "DESKTOP-VR0EOHC.corp.local",
+            "eventRecordID": "1937"
+          },
+          "eventdata": {
+            "serviceName": "LabNormalSvc",
+            "imagePath": "C:\\Windows\\System32\\notepad.exe",
+            "accountName": "LocalSystem",
+            "startType": "iniciar demanda",
+            "serviceType": "serviço de modo de usuário"
+          }
+        }
+      }
+    }
+  ]
+}
