@@ -1,0 +1,143 @@
+{
+  "_note": "Excerpt of the Wazuh alerts (relevant fields only), transcribed from the Discover JSON view.",
+  "alerts": [
+    {
+      "timestamp": "2026-12-08T20:25:54.537+0000",
+      "agent": {
+        "id": "003",
+        "name": "windows2",
+        "ip": "192.168.56.108"
+      },
+      "manager": {
+        "name": "LAB2"
+      },
+      "rule": {
+        "id": "100132",
+        "level": 12,
+        "description": "Microsoft Defender real-time protection disabled on DESKTOP-VR0EOHC.corp.local",
+        "mitre": {
+          "id": [
+            "T1562.001"
+          ]
+        }
+      },
+      "data": {
+        "win": {
+          "system": {
+            "eventID": "5001",
+            "channel": "Microsoft-Windows-Windows Defender/Operational",
+            "computer": "DESKTOP-VR0EOHC.corp.local",
+            "providerName": "Microsoft-Windows-Windows Defender"
+          },
+          "eventdata": {
+            "product Version": "4.18.26100.4"
+          },
+          "message_excerpt": "Real-time protection ... was disabled"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-08T20:28:33.570+0000",
+      "agent": {
+        "id": "003",
+        "name": "windows2",
+        "ip": "192.168.56.108"
+      },
+      "manager": {
+        "name": "LAB2"
+      },
+      "rule": {
+        "id": "100133",
+        "level": 12,
+        "description": "Microsoft Defender exclusion added on DESKTOP-VR0EOHC.corp.local",
+        "mitre": {
+          "id": [
+            "T1562.001"
+          ]
+        }
+      },
+      "data": {
+        "win": {
+          "system": {
+            "eventID": "5007",
+            "channel": "Microsoft-Windows-Windows Defender/Operational",
+            "computer": "DESKTOP-VR0EOHC.corp.local",
+            "providerName": "Microsoft-Windows-Windows Defender"
+          },
+          "eventdata": {
+            "new Value": "HKLM\\SOFTWARE\\Microsoft\\Windows Defender\\Exclusions\\Paths\\C:\\Users\\Public\\Tools2 = 0x0"
+          },
+          "message_excerpt": "New value: ...\\Exclusions\\Paths\\C:\\Users\\Public\\Tools2"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-08T20:19:26.505+0000",
+      "agent": {
+        "id": "003",
+        "name": "windows2",
+        "ip": "192.168.56.108"
+      },
+      "manager": {
+        "name": "LAB2"
+      },
+      "rule": {
+        "id": "62154",
+        "level": 5,
+        "description": "Windows Defender: Antimalware platform feature configuration changed",
+        "mitre": {
+          "id": []
+        }
+      },
+      "data": {
+        "win": {
+          "system": {
+            "eventID": "5007",
+            "channel": "Microsoft-Windows-Windows Defender/Operational",
+            "computer": "DESKTOP-VR0EOHC.corp.local",
+            "providerName": "Microsoft-Windows-Windows Defender"
+          },
+          "eventdata": {
+            "old Value": "Default\\Scan\\AvgCPULoadFactor = 0x32",
+            "new Value": "HKLM\\SOFTWARE\\Microsoft\\Windows Defender\\Scan\\AvgCPULoadFactor = 0x28"
+          },
+          "message_excerpt": "Negative test: CPU load factor changed"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-08T20:23:58.251+0000",
+      "agent": {
+        "id": "003",
+        "name": "windows2",
+        "ip": "192.168.56.108"
+      },
+      "manager": {
+        "name": "LAB2"
+      },
+      "rule": {
+        "id": "62154",
+        "level": 5,
+        "description": "Windows Defender: Antimalware platform feature configuration changed",
+        "mitre": {
+          "id": []
+        }
+      },
+      "data": {
+        "win": {
+          "system": {
+            "eventID": "5007",
+            "channel": "Microsoft-Windows-Windows Defender/Operational",
+            "computer": "DESKTOP-VR0EOHC.corp.local",
+            "providerName": "Microsoft-Windows-Windows Defender"
+          },
+          "eventdata": {
+            "old Value": "...\\Diagnostics\\LastSignatureUpdateResult = 0x80070102",
+            "new Value": "...\\Diagnostics\\LastSignatureUpdateResult = 0x0"
+          },
+          "message_excerpt": "Natural negative: signature update"
+        }
+      }
+    }
+  ]
+}
