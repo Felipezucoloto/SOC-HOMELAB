@@ -2,6 +2,10 @@
 
 Custom detection rules developed and tested in the homelab.
 
+## Sigma
+
+Vendor-neutral versions of these detections (convertible to Splunk, Sentinel, Elastic...): [sigma/](sigma/README.md)
+
 ## Wazuh
 
 Rules are deployed to `/var/ossec/etc/rules/local_rules.xml` on the Wazuh manager, followed by `sudo systemctl restart wazuh-manager`.

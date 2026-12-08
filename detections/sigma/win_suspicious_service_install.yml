@@ -1,0 +1,32 @@
+title: Suspicious Service Installed With Script Interpreter
+id: e690905f-9d15-48ef-a8c9-3bf7f6a398a0
+status: test
+description: Detects a Windows service whose binary path launches a script interpreter (cmd /c, powershell, mshta, rundll32) - a common persistence technique.
+references:
+    - https://github.com/Felipezucoloto/SOC-HOMELAB/tree/main/investigations/service-persistence
+author: Felipe Zucoloto
+date: 2026-12-08
+tags:
+    - attack.t1543.003
+    - attack.t1059
+logsource:
+    product: windows
+    service: system
+detection:
+    selection_event:
+        EventID: 7045
+    selection_interpreter:
+        ImagePath|contains:
+            - 'cmd /c'
+            - 'cmd.exe /c'
+            - 'powershell'
+            - 'pwsh'
+            - 'mshta'
+            - 'rundll32'
+            - 'regsvr32'
+            - 'wscript'
+            - 'cscript'
+    condition: selection_event and selection_interpreter
+falsepositives:
+    - Legacy software or admin tools that install services through wrapper scripts
+level: high

@@ -1,0 +1,53 @@
+title: AD Account Created
+id: 6d20d97e-be0d-4536-bc62-130e2e6c370d
+name: ad_account_created
+status: test
+description: A user account was created in Active Directory.
+author: Felipe Zucoloto
+date: 2026-12-08
+logsource:
+    product: windows
+    service: security
+detection:
+    selection:
+        EventID: 4720
+    condition: selection
+level: low
+---
+title: Member Added to Domain Admins
+id: a06a16fe-88c1-447b-8890-48adb3ae0d23
+name: domain_admins_member_added
+status: test
+description: A member was added to the Domain Admins group (well-known RID 512).
+author: Felipe Zucoloto
+date: 2026-12-08
+logsource:
+    product: windows
+    service: security
+detection:
+    selection:
+        EventID: 4728
+        TargetSid|endswith: '-512'
+    condition: selection
+level: medium
+---
+title: New Account Added to Domain Admins Shortly After Creation
+id: d92c20e5-b3f9-40c1-a3c0-b0265d4b0d67
+status: test
+description: The same operator creates an account and adds it to Domain Admins within 10 minutes - a common persistence pattern.
+references:
+    - https://github.com/Felipezucoloto/SOC-HOMELAB/tree/main/investigations/ad-privileged-account-creation
+author: Felipe Zucoloto
+date: 2026-12-08
+tags:
+    - attack.t1136.002
+    - attack.t1098
+correlation:
+    type: temporal_ordered
+    rules:
+        - ad_account_created
+        - domain_admins_member_added
+    group-by:
+        - SubjectUserName
+    timespan: 10m
+level: critical

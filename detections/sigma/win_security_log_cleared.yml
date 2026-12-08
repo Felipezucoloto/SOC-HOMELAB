@@ -1,0 +1,20 @@
+title: Security Event Log Cleared
+id: dd138b05-783b-4460-915c-a61790060b94
+status: test
+description: Detects when the Windows Security event log is cleared, a common anti-forensics action.
+references:
+    - https://github.com/Felipezucoloto/SOC-HOMELAB/tree/main/investigations/log-clearing
+author: Felipe Zucoloto
+date: 2026-12-08
+tags:
+    - attack.t1070.001
+logsource:
+    product: windows
+    service: security
+detection:
+    selection:
+        EventID: 1102
+    condition: selection
+falsepositives:
+    - Legitimate IT maintenance
+level: high
