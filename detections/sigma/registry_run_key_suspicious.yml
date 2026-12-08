@@ -1,0 +1,31 @@
+title: Suspicious Registry Run Key Persistence
+id: cf5ba113-7af2-43b2-b76c-6cfb538308a1
+status: test
+description: Detects a value written to a Run/RunOnce key that launches a script interpreter or a binary from a user-writable folder.
+references:
+    - https://github.com/Felipezucoloto/SOC-HOMELAB/tree/main/investigations/run-key-persistence
+author: Felipe Zucoloto
+date: 2026-12-08
+tags:
+    - attack.t1547.001
+    - attack.t1059
+logsource:
+    product: windows
+    category: registry_set
+detection:
+    selection_key:
+        TargetObject|contains: '\CurrentVersion\Run'
+    selection_value:
+        Details|contains:
+            - 'powershell'
+            - 'cmd /c'
+            - 'cmd.exe /c'
+            - 'mshta'
+            - 'rundll32'
+            - 'wscript'
+            - '\Users\Public\'
+            - '\AppData\'
+    condition: selection_key and selection_value
+falsepositives:
+    - Software that uses scripts at logon
+level: high

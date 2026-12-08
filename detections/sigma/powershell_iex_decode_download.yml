@@ -1,0 +1,32 @@
+title: PowerShell Invoke-Expression Combined With Decoding or Download
+id: 940e161e-967b-4d14-8f6b-6e1e63ce23a5
+status: test
+description: Detects PowerShell script blocks that execute code with Invoke-Expression and also decode Base64 or download content - a common attacker pattern to run hidden payloads.
+references:
+    - https://github.com/Felipezucoloto/SOC-HOMELAB/tree/main/investigations/powershell-invoke-expression
+author: Felipe Zucoloto
+date: 2026-12-08
+tags:
+    - attack.execution
+    - attack.t1059.001
+    - attack.t1140
+logsource:
+    product: windows
+    category: ps_script
+detection:
+    selection_iex:
+        ScriptBlockText|contains:
+            - 'Invoke-Expression'
+            - 'iex '
+            - 'iex('
+    selection_payload:
+        ScriptBlockText|contains:
+            - 'FromBase64String'
+            - 'DownloadString'
+            - 'DownloadFile'
+            - 'Net.WebClient'
+            - 'Invoke-WebRequest'
+    condition: selection_iex and selection_payload
+falsepositives:
+    - Administration scripts that legitimately download and execute code
+level: high

@@ -1,0 +1,26 @@
+title: Service Installed From a User-Writable Path
+id: 36218837-f3a4-4b46-99fe-4c2111fa5678
+status: test
+description: Detects a Windows service whose binary is located in a folder any user can write to (Users, Temp, AppData, ProgramData).
+references:
+    - https://github.com/Felipezucoloto/SOC-HOMELAB/tree/main/investigations/service-persistence
+author: Felipe Zucoloto
+date: 2026-12-08
+tags:
+    - attack.t1543.003
+logsource:
+    product: windows
+    service: system
+detection:
+    selection_event:
+        EventID: 7045
+    selection_path:
+        ImagePath|contains:
+            - '\Users\'
+            - '\Temp\'
+            - '\AppData\'
+            - '\ProgramData\'
+    condition: selection_event and selection_path
+falsepositives:
+    - Legitimate software installed under ProgramData
+level: medium

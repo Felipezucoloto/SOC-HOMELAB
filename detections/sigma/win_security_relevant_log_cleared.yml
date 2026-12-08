@@ -1,0 +1,24 @@
+title: PowerShell or Sysmon Event Log Cleared
+id: 454a10bb-77bf-4b73-981a-d5a9b4f649e8
+status: test
+description: Detects clearing of the PowerShell or Sysmon event logs, which attackers target to hide executed commands.
+references:
+    - https://github.com/Felipezucoloto/SOC-HOMELAB/tree/main/investigations/log-clearing
+author: Felipe Zucoloto
+date: 2026-12-08
+tags:
+    - attack.t1070.001
+logsource:
+    product: windows
+    service: system
+detection:
+    selection_event:
+        EventID: 104
+    selection_channel:
+        Channel|contains:
+            - 'PowerShell'
+            - 'Sysmon'
+    condition: selection_event and selection_channel
+falsepositives:
+    - Admin troubleshooting
+level: high

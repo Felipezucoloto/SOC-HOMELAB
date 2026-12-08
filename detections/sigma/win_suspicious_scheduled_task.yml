@@ -1,0 +1,36 @@
+title: Suspicious Scheduled Task Created
+id: fb63826f-6d78-4e7a-90e5-30c8aace3287
+status: test
+description: Detects a scheduled task that runs a script interpreter with hiding, encoding or download arguments.
+references:
+    - https://github.com/Felipezucoloto/SOC-HOMELAB/tree/main/investigations/scheduled-task-persistence
+author: Felipe Zucoloto
+date: 2026-12-08
+tags:
+    - attack.t1053.005
+    - attack.t1059.001
+logsource:
+    product: windows
+    service: security
+detection:
+    selection_event:
+        EventID: 4698
+    selection_interpreter:
+        TaskContent|contains:
+            - 'powershell'
+            - 'cmd.exe'
+            - 'mshta.exe'
+            - 'rundll32.exe'
+    selection_hidden:
+        TaskContent|contains:
+            - '-WindowStyle Hidden'
+            - '-w hidden'
+            - '-EncodedCommand'
+            - '-enc '
+            - 'Bypass'
+            - 'DownloadString'
+            - 'http'
+    condition: selection_event and selection_interpreter and selection_hidden
+falsepositives:
+    - Software updaters that run PowerShell from scheduled tasks
+level: high

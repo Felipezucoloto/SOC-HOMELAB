@@ -132,6 +132,8 @@ Kali Linux is used for controlled security testing and attack simulation.
 
 Custom Wazuh rules and their status: [detections/README.md](detections/README.md)
 
+The same detections as vendor-neutral **Sigma** rules, with Splunk conversions: [detections/sigma/](detections/sigma/README.md)
+
 ## 📂 Repository Structure
 
 ```text

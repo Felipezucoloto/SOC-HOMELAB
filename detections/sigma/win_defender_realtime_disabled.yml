@@ -1,0 +1,20 @@
+title: Microsoft Defender Real-Time Protection Disabled
+id: 298ef532-cdd3-4cc1-8e68-70a56120adaa
+status: test
+description: Detects when Microsoft Defender real-time protection is disabled, a common step before running malware.
+references:
+    - https://github.com/Felipezucoloto/SOC-HOMELAB/tree/main/investigations/defender-tampering
+author: Felipe Zucoloto
+date: 2026-12-08
+tags:
+    - attack.t1562.001
+logsource:
+    product: windows
+    service: windefend
+detection:
+    selection:
+        EventID: 5001
+    condition: selection
+falsepositives:
+    - Troubleshooting sessions by IT
+level: high

@@ -1,0 +1,22 @@
+title: Microsoft Defender Exclusion Added
+id: 36f94b2e-85c4-4ac2-9832-fd12dce76320
+status: test
+description: Detects a path, extension or process exclusion added to Microsoft Defender, allowing malware to run unscanned.
+references:
+    - https://github.com/Felipezucoloto/SOC-HOMELAB/tree/main/investigations/defender-tampering
+author: Felipe Zucoloto
+date: 2026-12-08
+tags:
+    - attack.t1562.001
+logsource:
+    product: windows
+    service: windefend
+detection:
+    selection_event:
+        EventID: 5007
+    selection_exclusion:
+        NewValue|contains: '\Exclusions\'
+    condition: selection_event and selection_exclusion
+falsepositives:
+    - IT adding approved exclusions for business software
+level: high
