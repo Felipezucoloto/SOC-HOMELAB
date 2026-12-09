@@ -1,0 +1,29 @@
+<!--
+  100132 / 100133 — Microsoft Defender tampering
+  MITRE ATT&CK: T1562.001 (Impair Defenses: Disable or Modify Tools)
+  Log source: Microsoft-Windows-Windows Defender/Operational (5001, 5007) — not collected by the agent by default
+  Tested: 2026-12-08 — 100132 and 100133 detected; negatives (CPU load factor, signature update) stayed on native 62154
+
+  Native: 62152 (5001, level 5, no MITRE) and 62154 (5007, level 5, any configuration change).
+  100133 matches on win.system.message because the decoded field "new Value" contains a space.
+-->
+<group name="local,windows,defense_evasion,">
+
+  <rule id="100132" level="12">
+    <if_sid>62152</if_sid>
+    <description>Microsoft Defender real-time protection disabled on $(win.system.computer)</description>
+    <mitre>
+      <id>T1562.001</id>
+    </mitre>
+  </rule>
+
+  <rule id="100133" level="12">
+    <if_sid>62154</if_sid>
+    <field name="win.system.message" type="pcre2">(?i)\\+Exclusions\\+(Paths|Extensions|Processes)\\+</field>
+    <description>Microsoft Defender exclusion added on $(win.system.computer)</description>
+    <mitre>
+      <id>T1562.001</id>
+    </mitre>
+  </rule>
+
+</group>
