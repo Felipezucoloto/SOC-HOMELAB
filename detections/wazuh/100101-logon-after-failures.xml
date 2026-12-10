@@ -1,17 +1,20 @@
 <!--
-  DET-002 — Successful logon after multiple failures from the same source
+  100101 — Successful logon after multiple failures from the same source
   MITRE ATT&CK: T1110 (Brute Force), T1078 (Valid Accounts)
-  Depends on rule 100100 (DET-001).
-  Target file on the manager: /var/ossec/etc/rules/local_rules.xml
-  Status: in development — not tested yet
+  Log source: Windows Security 4625 (failures) -> 4624 (success) on the Domain Controller
+  Tested: 2026-12-10 — result: Detected (agent AD, source 192.168.56.114)
+
+  Parent of the correlation: native rule 60204 "Multiple Windows Logon Failures" (level 10),
+  which already detects the brute force itself. This rule fires on a successful logon
+  (group authentication_success) when 60204 fired for the same source IP in the last 5 minutes.
 -->
 <group name="local,windows,authentication,">
 
   <rule id="100101" level="12" timeframe="300">
     <if_group>authentication_success</if_group>
-    <if_matched_sid>100100</if_matched_sid>
+    <if_matched_sid>60204</if_matched_sid>
     <same_field>win.eventdata.ipAddress</same_field>
-    <description>Successful logon after multiple failures from the same source (possible compromised credential)</description>
+    <description>Successful logon after multiple failures from $(win.eventdata.ipAddress): $(win.eventdata.targetUserName) - possible compromised credential</description>
     <mitre>
       <id>T1110</id>
       <id>T1078</id>
