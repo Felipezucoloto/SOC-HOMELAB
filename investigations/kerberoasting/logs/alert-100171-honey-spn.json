@@ -1,0 +1,101 @@
+{
+  "_index": "wazuh-alerts-4.x-2026.12.10",
+  "_id": "9anyYKIB6xaczcRLr9y7",
+  "_version": 1,
+  "_score": null,
+  "_source": {
+    "input": {
+      "type": "log"
+    },
+    "agent": {
+      "ip": "192.168.56.107",
+      "name": "AD",
+      "id": "002"
+    },
+    "manager": {
+      "name": "LAB2"
+    },
+    "data": {
+      "win": {
+        "eventdata": {
+          "logonGuid": "{1249cd31-f941-eff7-47ae-eeda2f21b678}",
+          "targetUserName": "joao.teste@CORP.LOCAL",
+          "ticketOptions": "0x40810010",
+          "ipPort": "43196",
+          "ipAddress": "::ffff:192.168.56.114",
+          "targetDomainName": "CORP.LOCAL",
+          "requestTicketHash": "HSvx3L1ZNz+1fVmudolzcWN0BUIcEGLMEEcRrjJD3Wg=",
+          "serviceSid": "S-1-5-21-2486781078-3099850290-3773521171-1112",
+          "serviceName": "svc.sql",
+          "responseTicketHash": "oFULYawPFqdM88xu0ibWYD04Xq5glkvys0VFGrVVL88=",
+          "ticketEncryptionType": "0x12",
+          "status": "0x0"
+        },
+        "system": {
+          "eventID": "4769",
+          "keywords": "0x8020000000000000",
+          "providerGuid": "{54849625-5478-4994-a5ba-3e3b0328c30d}",
+          "level": "0",
+          "channel": "Security",
+          "opcode": "0",
+          "message": "\"Um tíquete de serviço Kerberos foi solicitado.\r\n\r\nInformações da Conta:\r\n\tNome da Conta:domínio da conta \t\tjoao.teste@CORP.LOCAL\r\n\t:\t\tCORP.LOCAL\r\n\tGUID de Logon:informações do serviço \t\t{1249cd31-f941-eff7-47ae-eeda2f21b678}\r\n\r\n:\r\n\tNome do Serviço:\t\tsvc.sql\r\n\tID do Serviço:\t\tS-1-5-21-2486781078-3099850290-3773521171-1112\r\n\r\nInformações da Rede::Endereço do Cliente \r\n\t:\t\t::ffff:192.168.56.114\r\n\tPorta do Cliente:\t\t43196\r\n\r\nInformações Adicionais:\r\n\topções de tíquete:\t\t0x40810010\r\n\tTipo de Criptografia de Tíquete:\t0x12\r\n\tCódigo de Falha:\t\t0x0\r\n\tServiços Transitados:\t-\r\n\r\nInformações do tíquete\r\n\tHash do tíquete de solicitação: \t\tHSvx3L1ZNz+1fVmudolzcWN0BUIcEGLMEEcRrjJD3Wg=\r\n\thash do tíquete de resposta:\t\toFULYawPFqdM88xu0ibWYD04Xq5glkvys0VFGrVVL88=\r\n\r\nEste evento é gerado toda vez que o acesso é solicitado a um recurso, como um computador ou um serviço windows.  O nome do serviço indica o recurso ao qual o acesso foi solicitado.\r\n\r\nEsse evento pode ser correlacionado com eventos de logon do Windows comparando os campos GUID de Logon em cada evento.  O evento de logon ocorre no computador acessado, que geralmente é um computador diferente do controlador de domínio que emitiu o tíquete de serviço.\r\n\r\nAs opções de tíquete, tipos de criptografia e códigos de falha são definidas em RFC 4120.\"",
+          "version": "1",
+          "systemTime": "2026-12-10T17:13:57.7825617Z",
+          "eventRecordID": "62688",
+          "threadID": "3312",
+          "computer": "DC-01.corp.local",
+          "task": "14337",
+          "processID": "828",
+          "severityValue": "AUDIT_SUCCESS",
+          "providerName": "Microsoft-Windows-Security-Auditing"
+        }
+      }
+    },
+    "rule": {
+      "firedtimes": 1,
+      "mail": true,
+      "level": 14,
+      "description": "Kerberos service ticket requested for honeypot SPN account svc.sql by joao.teste@CORP.LOCAL from ::ffff:192.168.56.114 (encryption 0x12) - likely Kerberoasting",
+      "groups": [
+        "local",
+        "windows",
+        "kerberos"
+      ],
+      "mitre": {
+        "technique": [
+          "Kerberoasting"
+        ],
+        "id": [
+          "T1558.003"
+        ],
+        "tactic": [
+          "Credential Access"
+        ]
+      },
+      "id": "100171"
+    },
+    "location": "EventChannel",
+    "decoder": {
+      "name": "windows_eventchannel"
+    },
+    "id": "1796922839.13749637",
+    "full_log": "{\"win\":{\"system\":{\"providerName\":\"Microsoft-Windows-Security-Auditing\",\"providerGuid\":\"{54849625-5478-4994-a5ba-3e3b0328c30d}\",\"eventID\":\"4769\",\"version\":\"1\",\"level\":\"0\",\"task\":\"14337\",\"opcode\":\"0\",\"keywords\":\"0x8020000000000000\",\"systemTime\":\"2026-12-10T17:13:57.7825617Z\",\"eventRecordID\":\"62688\",\"processID\":\"828\",\"threadID\":\"3312\",\"channel\":\"Security\",\"computer\":\"DC-01.corp.local\",\"severityValue\":\"AUDIT_SUCCESS\",\"message\":\"\\\"Um tíquete de serviço Kerberos foi solicitado.\\r\\n\\r\\nInformações da Conta:\\r\\n\\tNome da Conta:domínio da conta \\t\\tjoao.teste@CORP.LOCAL\\r\\n\\t:\\t\\tCORP.LOCAL\\r\\n\\tGUID de Logon:informações do serviço \\t\\t{1249cd31-f941-eff7-47ae-eeda2f21b678}\\r\\n\\r\\n:\\r\\n\\tNome do Serviço:\\t\\tsvc.sql\\r\\n\\tID do Serviço:\\t\\tS-1-5-21-2486781078-3099850290-3773521171-1112\\r\\n\\r\\nInformações da Rede::Endereço do Cliente \\r\\n\\t:\\t\\t::ffff:192.168.56.114\\r\\n\\tPorta do Cliente:\\t\\t43196\\r\\n\\r\\nInformações Adicionais:\\r\\n\\topções de tíquete:\\t\\t0x40810010\\r\\n\\tTipo de Criptografia de Tíquete:\\t0x12\\r\\n\\tCódigo de Falha:\\t\\t0x0\\r\\n\\tServiços Transitados:\\t-\\r\\n\\r\\nInformações do tíquete\\r\\n\\tHash do tíquete de solicitação: \\t\\tHSvx3L1ZNz+1fVmudolzcWN0BUIcEGLMEEcRrjJD3Wg=\\r\\n\\thash do tíquete de resposta:\\t\\toFULYawPFqdM88xu0ibWYD04Xq5glkvys0VFGrVVL88=\\r\\n\\r\\nEste evento é gerado toda vez que o acesso é solicitado a um recurso, como um computador ou um serviço windows.  O nome do serviço indica o recurso ao qual o acesso foi solicitado.\\r\\n\\r\\nEsse evento pode ser correlacionado com eventos de logon do Windows comparando os campos GUID de Logon em cada evento.  O evento de logon ocorre no computador acessado, que geralmente é um computador diferente do controlador de domínio que emitiu o tíquete de serviço.\\r\\n\\r\\nAs opções de tíquete, tipos de criptografia e códigos de falha são definidas em RFC 4120.\\\"\"},\"eventdata\":{\"targetUserName\":\"joao.teste@CORP.LOCAL\",\"targetDomainName\":\"CORP.LOCAL\",\"serviceName\":\"svc.sql\",\"serviceSid\":\"S-1-5-21-2486781078-3099850290-3773521171-1112\",\"ticketOptions\":\"0x40810010\",\"ticketEncryptionType\":\"0x12\",\"ipAddress\":\"::ffff:192.168.56.114\",\"ipPort\":\"43196\",\"status\":\"0x0\",\"logonGuid\":\"{1249cd31-f941-eff7-47ae-eeda2f21b678}\",\"requestTicketHash\":\"HSvx3L1ZNz+1fVmudolzcWN0BUIcEGLMEEcRrjJD3Wg=\",\"responseTicketHash\":\"oFULYawPFqdM88xu0ibWYD04Xq5glkvys0VFGrVVL88=\"}}}",
+    "timestamp": "2026-12-10T17:13:59.438+0000"
+  },
+  "fields": {
+    "timestamp": [
+      "2026-12-10T17:13:59.438Z"
+    ]
+  },
+  "highlight": {
+    "agent.name": [
+      "@opensearch-dashboards-highlighted-field@AD@/opensearch-dashboards-highlighted-field@"
+    ],
+    "data.win.system.eventID": [
+      "@opensearch-dashboards-highlighted-field@4769@/opensearch-dashboards-highlighted-field@"
+    ]
+  },
+  "sort": [
+    1796922839438
+  ]
+}
