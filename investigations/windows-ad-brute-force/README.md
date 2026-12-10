@@ -44,7 +44,18 @@ The Wazuh agent on the Domain Controller forwarded the Windows Security events t
 - The successful logon (Event ID **4624**) was decoded and indexed as `AUDIT_SUCCESS`.
 - A correlation alert (identified by the `previous_output` field) was generated during the burst of failures.
 
-A custom correlation rule was also developed: [`detections/wazuh/100100-windows-brute-force.xml`](../../detections/wazuh/100100-windows-brute-force.xml). It **did not fire** during the test — most likely because a native Wazuh correlation rule matching the same events takes precedence. Tuning is in progress (see Troubleshooting below).
+The burst of failures is correlated by the native rule **60204 – Multiple Windows Logon Failures (level 10)**, identified by the `previous_output` field of its alert.
+
+A first custom rule (100100) tried to re-detect the brute force and **never fired**: native 60204 matched the same events first (sibling rules are first-match). Since 60204 already covers the brute force, 100100 was **removed** instead of duplicating native coverage.
+
+The custom rule now covers what the native ruleset does not — **the success after the failures**:
+
+- Rule ID: **100101** — [`detections/wazuh/100101-logon-after-failures.xml`](../../detections/wazuh/100101-logon-after-failures.xml)
+- Logic: a successful logon (`authentication_success`) for which **60204 fired from the same `ipAddress` in the last 5 minutes**
+- Severity: Level 12 — MITRE T1110, T1078
+- Result: ✅ fired on 2026-12-10 for `joao.teste` from `192.168.56.114` (KALI), NTLM, logon type 3
+
+**Logs:** [`logs/alert-100101-success-after-failures.json`](logs/alert-100101-success-after-failures.json)
 
 **Evidence:** [`evidence/01-wazuh-4625-failures-from-kali.png`](evidence/01-wazuh-4625-failures-from-kali.png)
 
@@ -93,7 +104,7 @@ The attacker's logon is distinguishable by: **NTLM + source 192.168.56.114 + wor
 2. **Ports 445/3389 showed as `filtered` from Kali.** Windows Firewall was dropping inbound connections from the attacker. RDP from the physical host worked, which showed that firewall decisions depend on source and network profile — access from one host does not prove access from another.
 3. **NetExec timed out** even with port 445 open. `smbclient` worked under the same conditions, isolating the problem to the tool rather than the lab.
 4. **Wrong domain name assumption.** Logons failed even with the correct password because the domain prefix was assumed incorrectly. The correct one (`CORP.LOCAL\joao.teste`) was confirmed through the `smbclient` prompt.
-5. **The custom correlation rule did not fire,** although all underlying events reached Wazuh. Native correlation rules can take precedence over custom rules matching the same events. Next step: confirm which rule generated the correlation alert and attach the custom rule as a child of it.
+5. **The custom correlation rule did not fire,** although all underlying events reached Wazuh. The attack was replayed and the correlation alert inspected: native rule **60204** (`previous_output` present) takes the failures first. Rule 100100 was dropped as redundant, and 100101 was rebuilt on top of 60204 (`if_matched_sid`) — it fired on the first test.
 
 ## 7. False Positives and Tuning
 

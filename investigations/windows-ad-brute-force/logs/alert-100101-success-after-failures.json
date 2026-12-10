@@ -1,0 +1,94 @@
+{
+  "input": {
+    "type": "log"
+  },
+  "agent": {
+    "ip": "192.168.56.107",
+    "name": "AD",
+    "id": "002"
+  },
+  "manager": {
+    "name": "LAB2"
+  },
+  "data": {
+    "win": {
+      "eventdata": {
+        "subjectLogonId": "0x0",
+        "targetLinkedLogonId": "0x0",
+        "impersonationLevel": "%%1833",
+        "ipAddress": "192.168.56.114",
+        "authenticationPackageName": "NTLM",
+        "workstationName": "KALI",
+        "lmPackageName": "NTLM V2",
+        "targetLogonId": "0x2c172d",
+        "logonProcessName": "NtLmSsp",
+        "logonGuid": "{00000000-0000-0000-0000-000000000000}",
+        "targetUserName": "joao.teste",
+        "keyLength": "128",
+        "elevatedToken": "%%1842",
+        "subjectUserSid": "S-1-0-0",
+        "processId": "0x0",
+        "ipPort": "45680",
+        "targetDomainName": "CORP",
+        "targetUserSid": "S-1-5-21-2486781078-3099850290-3773521171-1107",
+        "virtualAccount": "%%1843",
+        "logonType": "3"
+      },
+      "system": {
+        "eventID": "4624",
+        "keywords": "0x8020000000000000",
+        "providerGuid": "{54849625-5478-4994-a5ba-3e3b0328c30d}",
+        "level": "0",
+        "channel": "Security",
+        "opcode": "0",
+        "message": "\"Uma conta foi acessada com sucesso.\r\n\r\nEntidade:\r\n\tID de segurança:t\tS-1-0-0\r\n\tNome da conta:\t\t-\r\n\tDomínio da conta:\t\t-\r\n\tID de Logon:\t\t0x0\r\n\r\nInformações de Logon:\r\n\tTipo de Logon:\t\t3\r\n\tModo de administração restrito:\t-\r\n\tCredential Guard Remoto:\t-\r\n\tConta virtual: \t\tNão\r\n\tToken Elevado:\t\tSim\r\n\r\nNível de Falsificação:\t\tRepresentação\r\n\r\nNovo Logon:\r\n\tID de Segurança:\t\tS-1-5-21-2486781078-3099850290-3773521171-1107\r\n\tNome da Conta:\t\tjoao.teste\r\n\tConta de Domínio:\t\tCORP\r\n\tID de Logon:\t\t0x2C172D\r\n\tID de Logon Vinculada:\t\t0x0\r\n\tNome da Conta na Rede: \t-\r\n\tDomínio da Conta de Rede:\t-\r\n\tGUID de Logon:\t\t{00000000-0000-0000-0000-000000000000}\r\n\r\n\r\nInformação do processo:\r\n\t ID do processo:\t\t0x0\r\n\tNome do processo:\t\t-\r\n\r\nInformação da rede:\r\n\tNome da Estação de trabalho:\tKALI\r\n\r\n\tEndereço da rede de origem:\t192.168.56.114\r\n\r\n\tPorta de origem: \t\t45680\r\n\r\nInformação detalhada de autenticação:\r\n\tProcesso de logon:\t\tNtLmSsp \r\n\tPacote de autenticação:\tNTLM\r\n\tServiços transitados:\t-\r\n\tNome do pacote (apenas NTLM):\tNTLM V2\r\n\tComprimento da chave:\t\t128\r\n\r\n Este evento é gerado quando uma sessão de logon é criada. É gerado no computador que foi acessado.\r\n\r\n Os campos de assunto indicam a conta no sistema local que solicitou o logon. Este é mais comumente um serviço como o serviço do servidor, ou um processo local como Winlogon.exe ou Services.exe.\r\n\r\n\r\nO campo tipo de logon indica o tipo de logon que ocorreu. Os tipos mais comuns são 2 (interativo) e 3 (rede).\r\n\r\nOs campos Novo Logon indicam a conta para a qual o novo logon foi criado, ou seja, a conta que foi logada.\r\n\r\nOs campos rede indicam a origem de uma solicitação de logon remoto. O nome da estação de trabalho nem sempre está disponível e pode ser deixado em branco em alguns casos.\r\n\r\nO campo nível de falsificação indica até que ponto um processo na sessão de logon pode ser falsificado.\r\n\r\nOs campos de informações de autenticação fornecem informações detalhadas sobre esta solicitação específica de logon.\r\n\t- O GUID de logon é um identificador único que pode ser usado para correlacionar este evento com um evento KDC.\r\n\t- Os serviços transitados indicam quais serviços intermediários participaram desta solicitação de logon.\r\n\t- O nome do pacote indica qual subprotocolo foi usado entre os protocolos NTLM.\r\n\t- O comprimento da chave indica o comprimento da chave de sessão gerada. Este será 0 se nenhuma chave de sessão tiver sido solicitada.\"",
+        "version": "3",
+        "systemTime": "2026-12-10T15:52:20.5322468Z",
+        "eventRecordID": "60234",
+        "threadID": "860",
+        "computer": "DC-01.corp.local",
+        "task": "12544",
+        "processID": "808",
+        "severityValue": "AUDIT_SUCCESS",
+        "providerName": "Microsoft-Windows-Security-Auditing"
+      }
+    }
+  },
+  "rule": {
+    "firedtimes": 2,
+    "mail": true,
+    "level": 12,
+    "description": "Successful logon after multiple failures from 192.168.56.114: joao.teste - possible compromised credential",
+    "groups": [
+      "local",
+      "windows",
+      "authentication"
+    ],
+    "mitre": {
+      "technique": [
+        "Brute Force",
+        "Valid Accounts"
+      ],
+      "id": [
+        "T1110",
+        "T1078"
+      ],
+      "tactic": [
+        "Credential Access",
+        "Defense Evasion",
+        "Persistence",
+        "Privilege Escalation",
+        "Initial Access"
+      ]
+    },
+    "id": "100101",
+    "frequency": 2
+  },
+  "location": "EventChannel",
+  "decoder": {
+    "name": "windows_eventchannel"
+  },
+  "id": "1796917941.3803468",
+  "full_log": "{\"win\":{\"system\":{\"providerName\":\"Microsoft-Windows-Security-Auditing\",\"providerGuid\":\"{54849625-5478-4994-a5ba-3e3b0328c30d}\",\"eventID\":\"4624\",\"version\":\"3\",\"level\":\"0\",\"task\":\"12544\",\"opcode\":\"0\",\"keywords\":\"0x8020000000000000\",\"systemTime\":\"2026-12-10T15:52:20.5322468Z\",\"eventRecordID\":\"60234\",\"processID\":\"808\",\"threadID\":\"860\",\"channel\":\"Security\",\"computer\":\"DC-01.corp.local\",\"severityValue\":\"AUDIT_SUCCESS\",\"message\":\"\\\"Uma conta foi acessada com sucesso.\\r\\n\\r\\nEntidade:\\r\\n\\tID de segurança:t\\tS-1-0-0\\r\\n\\tNome da conta:\\t\\t-\\r\\n\\tDomínio da conta:\\t\\t-\\r\\n\\tID de Logon:\\t\\t0x0\\r\\n\\r\\nInformações de Logon:\\r\\n\\tTipo de Logon:\\t\\t3\\r\\n\\tModo de administração restrito:\\t-\\r\\n\\tCredential Guard Remoto:\\t-\\r\\n\\tConta virtual: \\t\\tNão\\r\\n\\tToken Elevado:\\t\\tSim\\r\\n\\r\\nNível de Falsificação:\\t\\tRepresentação\\r\\n\\r\\nNovo Logon:\\r\\n\\tID de Segurança:\\t\\tS-1-5-21-2486781078-3099850290-3773521171-1107\\r\\n\\tNome da Conta:\\t\\tjoao.teste\\r\\n\\tConta de Domínio:\\t\\tCORP\\r\\n\\tID de Logon:\\t\\t0x2C172D\\r\\n\\tID de Logon Vinculada:\\t\\t0x0\\r\\n\\tNome da Conta na Rede: \\t-\\r\\n\\tDomínio da Conta de Rede:\\t-\\r\\n\\tGUID de Logon:\\t\\t{00000000-0000-0000-0000-000000000000}\\r\\n\\r\\n\\r\\nInformação do processo:\\r\\n\\t ID do processo:\\t\\t0x0\\r\\n\\tNome do processo:\\t\\t-\\r\\n\\r\\nInformação da rede:\\r\\n\\tNome da Estação de trabalho:\\tKALI\\r\\n\\r\\n\\tEndereço da rede de origem:\\t192.168.56.114\\r\\n\\r\\n\\tPorta de origem: \\t\\t45680\\r\\n\\r\\nInformação detalhada de autenticação:\\r\\n\\tProcesso de logon:\\t\\tNtLmSsp \\r\\n\\tPacote de autenticação:\\tNTLM\\r\\n\\tServiços transitados:\\t-\\r\\n\\tNome do pacote (apenas NTLM):\\tNTLM V2\\r\\n\\tComprimento da chave:\\t\\t128\\r\\n\\r\\n Este evento é gerado quando uma sessão de logon é criada. É gerado no computador que foi acessado.\\r\\n\\r\\n Os campos de assunto indicam a conta no sistema local que solicitou o logon. Este é mais comumente um serviço como o serviço do servidor, ou um processo local como Winlogon.exe ou Services.exe.\\r\\n\\r\\n\\r\\nO campo tipo de logon indica o tipo de logon que ocorreu. Os tipos mais comuns são 2 (interativo) e 3 (rede).\\r\\n\\r\\nOs campos Novo Logon indicam a conta para a qual o novo logon foi criado, ou seja, a conta que foi logada.\\r\\n\\r\\nOs campos rede indicam a origem de uma solicitação de logon remoto. O nome da estação de trabalho nem sempre está disponível e pode ser deixado em branco em alguns casos.\\r\\n\\r\\nO campo nível de falsificação indica até que ponto um processo na sessão de logon pode ser falsificado.\\r\\n\\r\\nOs campos de informações de autenticação fornecem informações detalhadas sobre esta solicitação específica de logon.\\r\\n\\t- O GUID de logon é um identificador único que pode ser usado para correlacionar este evento com um evento KDC.\\r\\n\\t- Os serviços transitados indicam quais serviços intermediários participaram desta solicitação de logon.\\r\\n\\t- O nome do pacote indica qual subprotocolo foi usado entre os protocolos NTLM.\\r\\n\\t- O comprimento da chave indica o comprimento da chave de sessão gerada. Este será 0 se nenhuma chave de sessão tiver sido solicitada.\\\"\"},\"eventdata\":{\"subjectUserSid\":\"S-1-0-0\",\"subjectLogonId\":\"0x0\",\"targetUserSid\":\"S-1-5-21-2486781078-3099850290-3773521171-1107\",\"targetUserName\":\"joao.teste\",\"targetDomainName\":\"CORP\",\"targetLogonId\":\"0x2c172d\",\"logonType\":\"3\",\"logonProcessName\":\"NtLmSsp\",\"authenticationPackageName\":\"NTLM\",\"workstationName\":\"KALI\",\"logonGuid\":\"{00000000-0000-0000-0000-000000000000}\",\"lmPackageName\":\"NTLM V2\",\"keyLength\":\"128\",\"processId\":\"0x0\",\"ipAddress\":\"192.168.56.114\",\"ipPort\":\"45680\",\"impersonationLevel\":\"%%1833\",\"virtualAccount\":\"%%1843\",\"targetLinkedLogonId\":\"0x0\",\"elevatedToken\":\"%%1842\"}}}",
+  "timestamp": "2026-12-10T15:52:21.487+0000"
+}
