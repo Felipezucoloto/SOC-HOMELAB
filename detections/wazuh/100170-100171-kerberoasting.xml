@@ -1,0 +1,37 @@
+<!--
+  Kerberoasting (T1558.003) - Domain Controller, Security 4769
+
+  Both rules hang from 60106 AND 92651: native 92651 (level 0) is a sibling
+  that silently absorbs remote successful logons / 4769 from IPv4 clients,
+  so a child of 60106 alone never matches.
+
+  100170 - classic detection: RC4 (0x17) service ticket for a user account.
+           Did NOT fire in this lab: the attack returned an RC4 hash
+           ($krb5tgs$23$) but every 4769 logged ticketEncryptionType 0x12.
+           Kept for environments where the field reflects RC4.
+  100171 - honeypot SPN account (svc.sql). No legitimate service uses it,
+           so any ticket request is suspicious, regardless of encryption.
+           Primary detection in this lab. Tested - detected.
+-->
+<group name="local,windows,kerberos,">
+  <rule id="100170" level="12">
+    <if_sid>60106, 92651</if_sid>
+    <field name="win.system.eventID">^4769$</field>
+    <field name="win.eventdata.ticketEncryptionType">^0x17$</field>
+    <field name="win.eventdata.serviceName" type="pcre2" negate="yes">(\$$|^krbtgt$)</field>
+    <description>Possible Kerberoasting: RC4 service ticket for $(win.eventdata.serviceName) requested by $(win.eventdata.targetUserName) from $(win.eventdata.ipAddress)</description>
+    <mitre>
+      <id>T1558.003</id>
+    </mitre>
+  </rule>
+
+  <rule id="100171" level="14">
+    <if_sid>60106, 92651</if_sid>
+    <field name="win.system.eventID">^4769$</field>
+    <field name="win.eventdata.serviceName">^svc.sql$</field>
+    <description>Kerberos service ticket requested for honeypot SPN account $(win.eventdata.serviceName) by $(win.eventdata.targetUserName) from $(win.eventdata.ipAddress) (encryption $(win.eventdata.ticketEncryptionType)) - likely Kerberoasting</description>
+    <mitre>
+      <id>T1558.003</id>
+    </mitre>
+  </rule>
+</group>
