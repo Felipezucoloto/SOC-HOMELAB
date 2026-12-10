@@ -1,119 +1,20 @@
-# SOC-HOMELAB
-Multi-VM Cybersecurity Homelab focused on SOC Operations, Wazuh SIEM, Active Directory, Network Security, Threat Detection, and Blue Team practices.
-# 🛡️ Cybersecurity Homelab
-### SOC Operations | Blue Team | Network Security | Threat Hunting
+# 🛡️ SOC Home Lab — Detection Engineering
 
-![Status](https://img.shields.io/badge/Status-In%20Progress-yellow)
-![SIEM](https://img.shields.io/badge/SIEM-Wazuh-blue)
-![Platform](https://img.shields.io/badge/Platform-VirtualBox-orange)
-![Focus](https://img.shields.io/badge/Focus-Blue%20Team-green)
+Hands-on SOC lab where I attack my own Active Directory environment, check whether the telemetry arrives, write detections, test them against the real attack and document every investigation — **including what didn't work**.
 
----
+![Wazuh](https://img.shields.io/badge/SIEM-Wazuh%204.14-blue)
+![Sigma](https://img.shields.io/badge/Rules-Sigma-purple)
+![MITRE ATT&CK](https://img.shields.io/badge/Mapped%20to-MITRE%20ATT%26CK-red)
+![Status](https://img.shields.io/badge/Status-Active-brightgreen)
 
-## 📌 About the Project
+## 📊 At a glance
 
-Welcome to my Cybersecurity Homelab!
-
-This project is a multi-VM virtualized environment designed to simulate an enterprise IT infrastructure and develop practical cybersecurity skills.
-
-The lab focuses on Security Operations Center (SOC) activities, Blue Team operations, security monitoring, threat detection, network administration, and incident investigation.
-
-My goal is to gain hands-on experience with real-world security tools, understand attack behaviors, improve detection capabilities, and document practical security investigations.
-
-## 🏗️ Lab Infrastructure
-
-| Virtual Machine | Operating System | Purpose |
-|---|---|---|
-| LAB2 | Ubuntu Server 22.04 | Wazuh SIEM |
-| Kali | Kali Linux | Security Testing |
-| Windows 10 | Windows 10 | Endpoint Monitoring |
-| Network Lab | Ubuntu Server 22.04 | Routing, Switching, SSH and Firewall |
-| AD Server | Windows Server | Active Directory and Domain Services |
-| Windows 10 2 | Windows 10 |  Windows Monitoring |
-
-## 🖥️ Lab Architecture
-
-The environment is composed of interconnected virtual machines responsible for different infrastructure and security functions.
-
-<img width="1672" height="941" alt="image" src="https://github.com/user-attachments/assets/676110a8-96fe-413c-a46d-439a985607a9" />
-
-
-## 🔍 Security Monitoring & SIEM
-
-Centralized security monitoring using Wazuh.
-
-Main activities:
-
-- SIEM deployment and configuration.
-- Endpoint integration.
-- Log collection and analysis.
-- Security alert investigation.
-- Custom detection rules.
-- File Integrity Monitoring (FIM).
-- Threat Hunting.
-
-### Connected Agents
-
- <img width="956" height="735" alt="Dispositivos" src="https://github.com/user-attachments/assets/80569654-03b4-4bb0-b1a8-4b48af9f8fef" />
-
-
-## 🪟 Windows Security
-
-Windows security monitoring and Active Directory administration.
-
-- Windows Event Log analysis.
-- Sysmon configuration.
-- PowerShell logging.
-- Advanced Audit Policies.
-- Active Directory administration.
-- User and Group Management.
-- Group Policy Objects (GPO).
-
-## 🌐 Network Infrastructure & Security
-
-Practical network administration and security configuration.
-
-- Routing and Switching.
-- VLANs and Network Segmentation.
-- Inter-VLAN Routing.
-- SSH Administration.
-- Firewall Configuration.
-- Network Traffic Analysis.
-- TCP/IP, DNS and DHCP.
-
-## 🐉 Security Testing
-
-Kali Linux is used for controlled security testing and attack simulation.
-
-- Network Reconnaissance.
-- Service Enumeration.
-- Authentication Testing.
-- Controlled Attack Simulations.
-- Detection Validation.
-
-## 🎯 Blue Team & Threat Hunting
-
-- Security Event Analysis.
-- Log Correlation.
-- MITRE ATT&CK Mapping.
-- Detection Engineering.
-- Incident Investigation.
-- Threat Hunting.
-- Security Monitoring Improvements.
-
-## 🧰 Technologies & Tools
-
-- Wazuh SIEM
-- Ubuntu Server 22.04
-- Kali Linux
-- Windows 10
-- Windows Server
-- Sysmon
-- Active Directory
-- PowerShell
-- Wireshark
-- SSH
-- VirtualBox
+| | |
+|---|---|
+| **Custom Wazuh rules** | 16 ([index](detections/README.md)) — 15 confirmed firing against the real attack |
+| **Sigma rules** | 10, validated with `sigma check` and converted to Splunk ([sigma/](detections/sigma/README.md)) |
+| **Documented investigations** | 10 (below) |
+| **ATT&CK techniques covered** | Brute Force, Valid Accounts, PowerShell, Account Creation, Log Clearing, Scheduled Task, Service, Run Key, Defender Tampering, Kerberoasting |
 
 ## 🔎 Investigations
 
@@ -130,35 +31,76 @@ Kali Linux is used for controlled security testing and attack simulation.
 | [Microsoft Defender Tampering](investigations/defender-tampering/README.md) | Windows 10 endpoint (Defender log) | Real-time protection disabled and path exclusion added, both escalated from level 5 to 12; configuration changes and signature updates not escalated | T1562.001 |
 | [Kerberoasting](investigations/kerberoasting/README.md) | Domain Controller (Security 4769) | Honeypot SPN account detected the attack at level 14; classic RC4 detection failed (logged 0x12 vs RC4 hash) and native rule 92651 silenced all network 4769 events | T1558.003 |
 
-## 🛠️ Detections
+## 💡 Key findings
 
-Custom Wazuh rules and their status: [detections/README.md](detections/README.md)
+Things the lab taught me that you don't get from reading about detections:
 
-The same detections as vendor-neutral **Sigma** rules, with Splunk conversions: [detections/sigma/](detections/sigma/README.md)
+- **A native level-0 rule can make an entire event class invisible.** Wazuh rule 92651 silently dropped every remote 4769/4624 event, so my Kerberoasting rule never matched until I found it in `archives.json`. ([Kerberoasting](investigations/kerberoasting/README.md))
+- **The most popular detection can fail in your environment.** The classic "4769 with RC4" Kerberoasting rule never fired: the attacker received an RC4 hash, but the DC logged AES (0x12). A honeypot SPN account caught it instead.
+- **Sibling rule precedence decides what you see.** Custom rules hung from the wrong native parent never fire; the fix is to attach them to the rule that actually matches first. ([Windows / AD Brute Force](investigations/windows-ad-brute-force/README.md), [PowerShell](investigations/powershell-invoke-expression/README.md))
+- **A detection isn't done until the negative case is tested.** Most rules here have a benign case that must *not* alert (legitimate tasks, services, Defender updates).
 
-## 📂 Repository Structure
+## 🔁 How I build each detection
+
+1. Generate the event with a controlled attack (Kali / PowerShell).
+2. Confirm the telemetry pipeline: Windows event → agent → manager (`archives.json`) → rule → alert.
+3. Find which native rule the event lands on.
+4. Write a child rule, validate with `wazuh-analysisd -t`.
+5. Test positive **and** negative cases.
+6. Document the case: timeline, evidence, ATT&CK mapping, lessons learned.
+7. Port it to Sigma so it isn't tied to one SIEM.
+
+## 🏗️ Lab infrastructure
+
+| Virtual Machine | Operating System | Purpose |
+|---|---|---|
+| LAB2 | Ubuntu Server 22.04 | Wazuh manager (SIEM) |
+| AD Server | Windows Server | Domain Controller (`corp.local`) |
+| Windows 10 / Windows 10 2 | Windows 10 | Monitored endpoints (Sysmon, Script Block Logging) |
+| Kali | Kali Linux | Attacker (Impacket, Hydra, NetExec) |
+| Network Lab | Ubuntu Server 22.04 | Routing, SSH and firewall |
+
+<img width="1672" height="941" alt="Lab architecture" src="https://github.com/user-attachments/assets/676110a8-96fe-413c-a46d-439a985607a9" />
+
+<details>
+<summary>Connected Wazuh agents</summary>
+
+<img width="956" height="735" alt="Wazuh agents" src="https://github.com/user-attachments/assets/80569654-03b4-4bb0-b1a8-4b48af9f8fef" />
+
+</details>
+
+**Telemetry:** Windows Security (advanced audit policy), System, PowerShell/Operational (4104), Sysmon, Microsoft Defender.
+
+## 🧰 Tools
+
+Wazuh · Sigma (`sigma-cli`, pySigma) · Splunk SPL (conversions) · Sysmon · PowerShell · Active Directory · Kali Linux · Impacket · Hydra · NetExec · Wireshark · VirtualBox
+
+## 🗺️ Roadmap
+
+- [ ] Password spraying and AS-REP Roasting
+- [ ] Microsoft Sentinel / KQL versions of the detections
+- [ ] LSASS credential access
+- [ ] Hypothesis-driven threat hunting
+
+## 📂 Repository structure
 
 ```text
 SOC-HOMELAB/
 ├── detections/
-│   ├── README.md          # Rule index (ATT&CK, status, investigation)
-│   └── wazuh/             # Custom Wazuh rules (local_rules.xml)
-├── investigations/
-│   ├── brute-force/              # SSH brute force case
-│   └── windows-ad-brute-force/   # Windows / AD brute force case
-│       ├── README.md
-│       ├── evidence/      # Screenshots
-│       └── logs/          # Exported alerts
-└── README.md
+│   ├── README.md        # Rule index: ATT&CK, status, investigation
+│   ├── wazuh/           # Custom Wazuh rules (local_rules.xml)
+│   └── sigma/           # Sigma rules + Splunk conversions
+└── investigations/
+    └── <case>/
+        ├── README.md    # Scenario, timeline, analysis, lessons learned
+        ├── evidence/    # Screenshots
+        └── logs/        # Exported alerts (JSON)
 ```
-
 
 ## ⚠️ Disclaimer
 
-This project is intended for educational purposes and authorized security testing only.
-
-All attack simulations and security experiments are conducted within a controlled environment using systems under my administration.
+Educational project. All attacks run in an isolated lab on systems I own and administer.
 
 ---
 
-**Continuous Learning | Hands-on Practice | Cybersecurity Engineering**
+**Felipe Zucoloto** · [LinkedIn](https://www.linkedin.com/in/felipezucoloto/)
