@@ -13,8 +13,8 @@ Hands-on SOC lab where I attack my own Active Directory environment, check wheth
 |---|---|
 | **Custom Wazuh rules** | 16 ([index](detections/README.md)) — 15 confirmed firing against the real attack |
 | **Sigma rules** | 10, validated with `sigma check` and converted to Splunk ([sigma/](detections/sigma/README.md)) |
-| **Documented investigations** | 10 (below) |
-| **ATT&CK techniques covered** | Brute Force, Valid Accounts, PowerShell, Account Creation, Log Clearing, Scheduled Task, Service, Run Key, Defender Tampering, Kerberoasting |
+| **Documented investigations** | 11 (below) |
+| **ATT&CK techniques covered** | Brute Force, Valid Accounts, PowerShell, Account Creation, Log Clearing, Scheduled Task, Service, Run Key, Defender Tampering, Kerberoasting, Pass-the-Hash |
 
 ## 🔎 Investigations
 
@@ -30,6 +30,7 @@ Hands-on SOC lab where I attack my own Active Directory environment, check wheth
 | [Registry Run Key Persistence](investigations/run-key-persistence/README.md) | Windows 10 endpoint (Sysmon) | Fake "OneDriveUpdate" Run key launching hidden PowerShell detected at level 13; required fixing the Sysmon config and handling doubled backslashes in decoded fields | T1547.001, T1059 |
 | [Microsoft Defender Tampering](investigations/defender-tampering/README.md) | Windows 10 endpoint (Defender log) | Real-time protection disabled and path exclusion added, both escalated from level 5 to 12; configuration changes and signature updates not escalated | T1562.001 |
 | [Kerberoasting](investigations/kerberoasting/README.md) | Domain Controller (Security 4769) | Honeypot SPN account detected the attack at level 14; classic RC4 detection failed (logged 0x12 vs RC4 hash) and native rule 92651 silenced all network 4769 events | T1558.003 |
+| [Pass-the-Hash](investigations/pass-the-hash/README.md) | Domain Controller (Security 4624 + System 7045) | Dumped NTDS.dit then reused the Administrator hash for a SYSTEM shell; the same technique fired a different native rule than an earlier logon, and the psexec service install alerted at level 12 | T1550.002, T1003.006 |
 
 ## 💡 Key findings
 
@@ -39,6 +40,7 @@ Things the lab taught me that you don't get from reading about detections:
 - **The most popular detection can fail in your environment.** The classic "4769 with RC4" Kerberoasting rule never fired: the attacker received an RC4 hash, but the DC logged AES (0x12). A honeypot SPN account caught it instead.
 - **Sibling rule precedence decides what you see.** Custom rules hung from the wrong native parent never fire; the fix is to attach them to the rule that actually matches first. ([Windows / AD Brute Force](investigations/windows-ad-brute-force/README.md), [PowerShell](investigations/powershell-invoke-expression/README.md))
 - **A detection isn't done until the negative case is tested.** Most rules here have a benign case that must *not* alert (legitimate tasks, services, Defender updates).
+- **Hunt by behavior, not by rule ID.** The same Pass-the-Hash technique fired native rule 92652 one time and 92657 another, decided by a single field (`workstationName`). A hunt pinned to one rule number would have missed it. ([Pass-the-Hash](investigations/pass-the-hash/README.md))
 
 ## 🔁 How I build each detection
 
@@ -77,6 +79,7 @@ Wazuh · Sigma (`sigma-cli`, pySigma) · Splunk SPL (conversions) · Sysmon · P
 
 ## 🗺️ Roadmap
 
+- [x] Pass-the-Hash / lateral movement
 - [ ] Password spraying and AS-REP Roasting
 - [ ] Microsoft Sentinel / KQL versions of the detections
 - [ ] LSASS credential access
