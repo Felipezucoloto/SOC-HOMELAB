@@ -1,0 +1,23 @@
+# Failed logons (4625 -> native rule 60122) during the spray, from archives.json
+# Pattern: many DIFFERENT users, ONE source IP, one attempt each.
+
+joao.teste     <-  192.168.56.114
+svc.legado     <-  192.168.56.114
+administrador  <-  192.168.56.114
+maria.silva    <-  192.168.56.114
+ana.costa      <-  192.168.56.114
+
+# Custom correlation rule that fired:
+{
+  "id": "100190",
+  "level": 10,
+  "desc": "Possible password spraying or brute force: multiple logon failures from the same source 192.168.56.114"
+}
+
+# The spray also SUCCEEDED against svc.sql (it reused the weak sprayed password),
+# surfacing as a SEPARATE alert, disconnected from the failures:
+{
+  "id": "92657",
+  "level": 6,
+  "desc": "Successful Remote Logon Detected - User: svc.sql - NTLM authentication, possible pass-the-hash attack"
+}
