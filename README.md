@@ -11,8 +11,8 @@ Hands-on SOC lab where I attack my own Active Directory environment, check wheth
 
 | | |
 |---|---|
-| **Custom Wazuh rules** | 16 ([index](detections/README.md)) — 15 confirmed firing against the real attack |
-| **Sigma rules** | 10, validated with `sigma check` and converted to Splunk ([sigma/](detections/sigma/README.md)) |
+| **Custom Wazuh rules** | 17 ([index](detections/README.md)) — 16 confirmed firing against the real attack |
+| **Sigma rules** | 10, validated with `sigma check` and converted to Splunk SPL with `sigma-cli` (conversions only, not run in a Splunk instance) ([sigma/](detections/sigma/README.md)) |
 | **Documented investigations** | 12 (below) |
 | **ATT&CK techniques covered** | Brute Force, Valid Accounts, PowerShell, Account Creation, Log Clearing, Scheduled Task, Service, Run Key, Defender Tampering, Kerberoasting, Password Spraying, Pass-the-Hash |
 
@@ -30,7 +30,7 @@ Hands-on SOC lab where I attack my own Active Directory environment, check wheth
 | [Registry Run Key Persistence](investigations/run-key-persistence/README.md) | Windows 10 endpoint (Sysmon) | Fake "OneDriveUpdate" Run key launching hidden PowerShell detected at level 13; required fixing the Sysmon config and handling doubled backslashes in decoded fields | T1547.001, T1059 |
 | [Microsoft Defender Tampering](investigations/defender-tampering/README.md) | Windows 10 endpoint (Defender log) | Real-time protection disabled and path exclusion added, both escalated from level 5 to 12; configuration changes and signature updates not escalated | T1562.001 |
 | [Kerberoasting](investigations/kerberoasting/README.md) | Domain Controller (Security 4769) | Honeypot SPN account detected the attack at level 14; classic RC4 detection failed (logged 0x12 vs RC4 hash) and native rule 92651 silenced all network 4769 events | T1558.003 |
-| [Password Spraying](investigations/password-spraying/README.md) | One password tried against many accounts; the SIEM saw only isolated failures, and the spray got into a reused weak password | Correlated 4625 failures by source IP (rule 100190); native volume rule missed it under threshold | T1110.003 |
+| [Password Spraying](investigations/password-spraying/README.md) | Domain Controller (Security 4625) | One password sprayed across six accounts stayed under the native volume threshold (60204 never fired); custom rule 100190 correlated the failures by source IP, and the spray found a reused weak password (`svc.sql`) | T1110.003 |
 | [Pass-the-Hash](investigations/pass-the-hash/README.md) | Domain Controller (Security 4624 + System 7045) | Dumped NTDS.dit then reused the Administrator hash for a SYSTEM shell; the same technique fired a different native rule than an earlier logon, and the psexec service install alerted at level 12 | T1550.002, T1003.006 |
 
 ## 💡 Key findings
@@ -76,12 +76,13 @@ Things the lab taught me that you don't get from reading about detections:
 
 ## 🧰 Tools
 
-Wazuh · Sigma (`sigma-cli`, pySigma) · Splunk SPL (conversions) · Sysmon · PowerShell · Active Directory · Kali Linux · Impacket · Hydra · NetExec · Wireshark · VirtualBox
+Wazuh · Sigma (`sigma-cli`, pySigma) · Splunk SPL (Sigma conversions) · Sysmon · PowerShell · Active Directory · Kali Linux · Impacket · Hydra · NetExec · Wireshark · VirtualBox
 
 ## 🗺️ Roadmap
 
 - [x] Pass-the-Hash / lateral movement
-- [ ] Password spraying and AS-REP Roasting
+- [x] Password spraying
+- [ ] AS-REP Roasting
 - [ ] Microsoft Sentinel / KQL versions of the detections
 - [ ] LSASS credential access
 - [ ] Hypothesis-driven threat hunting
