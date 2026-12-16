@@ -1,5 +1,15 @@
 # Microsoft Defender Tampering — Detection and Investigation
 
+## Triage
+
+| | |
+|---|---|
+| **Alert** | `100132` + `100133` (level 12) — real-time protection disabled and exclusion `C:\Users\Public\Tools2` added on `DESKTOP-VR0EOHC` |
+| **Verdict** | True Positive — authorized lab simulation |
+| **Severity** | High (level 12) |
+| **Action taken** | Positive and negative tests validated (CPU tweak and signature update stayed at level 5); no containment performed (lab) |
+| **Escalate / close** | **Escalate** — defense evasion; 5001/5007 do not record who made the change, so attribution needs 4104 / Sysmon correlation |
+
 ## 1. Overview
 
 Before running malware, attackers try to blind the antivirus: disabling real-time protection, or — more quietly — adding an **exclusion** so Defender stays "on" but ignores the folder where the payload lives.

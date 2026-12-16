@@ -1,5 +1,15 @@
 # Malicious Service Installation — Detection and Investigation
 
+## Triage
+
+| | |
+|---|---|
+| **Alert** | `100160` (level 13) — service `WinDefendHelper` runs `cmd.exe /c powershell -w hidden` as LocalSystem on `DESKTOP-VR0EOHC` (plus `100161`, level 10, for `UpdaterSvc` in `C:\Users\Public`) |
+| **Verdict** | True Positive — authorized lab simulation |
+| **Severity** | High (level 13) |
+| **Action taken** | Positive and negative tests validated (System32 service stayed at 61138, level 5); no containment performed (lab) |
+| **Escalate / close** | **Escalate** — LocalSystem persistence; 7045 does not record who installed it |
+
 ## 1. Overview
 
 Installing a Windows service is a classic persistence and privilege-escalation technique: services start automatically and run as **LocalSystem**. Attackers often register a "service" whose binary path is actually a command line (`cmd /c powershell ...`), or a binary dropped in a user-writable folder.
