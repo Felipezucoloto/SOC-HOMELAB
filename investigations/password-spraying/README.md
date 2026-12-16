@@ -1,5 +1,15 @@
 # Password Spraying
 
+## Triage
+
+| | |
+|---|---|
+| **Alert** | `100190` (level 10) — logon failures across several domain accounts from `192.168.56.114`; related success for `svc.sql` (`92657`, level 6) |
+| **Verdict** | True Positive — authorized lab simulation |
+| **Severity** | Medium (level 10), raised by the related successful logon |
+| **Action taken** | Positive and negative tests validated; no containment performed (lab) |
+| **Escalate / close** | **Escalate** — the spray found a valid credential (`svc.sql`) |
+
 | | |
 |---|---|
 | **Target** | Domain Controller `DC-01.corp.local` (Wazuh agent `AD`) |

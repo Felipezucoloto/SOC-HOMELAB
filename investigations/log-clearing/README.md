@@ -1,5 +1,15 @@
 # Windows Event Log Clearing — Detection and Investigation
 
+## Triage
+
+| | |
+|---|---|
+| **Alert** | `100130` + `100131` (level 12) — Security and PowerShell/Operational logs cleared on `DESKTOP-VR0EOHC` by `CORP\Administrador` |
+| **Verdict** | True Positive — authorized lab simulation |
+| **Severity** | High (level 12) |
+| **Action taken** | Positive and negative tests validated (Application log stayed at level 5); no containment performed (lab) |
+| **Escalate / close** | **Escalate** — anti-forensics; review what the host sent to the SIEM before the clearing |
+
 ## 1. Overview
 
 Clearing event logs is one of the most common anti-forensics actions after an intrusion: it removes the evidence of what was executed. This case evaluates native Wazuh coverage and raises severity where native rules under-prioritize the behavior.

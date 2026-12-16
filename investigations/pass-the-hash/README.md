@@ -1,5 +1,15 @@
 # Pass-the-Hash
 
+## Triage
+
+| | |
+|---|---|
+| **Alert** | `92650` (level 12) — psexec-style service `tHaI` running `%systemroot%\nBFbYNHi.exe` on `DC-01`, after `92652` NTLM type 3 logon as `administrador` from `192.168.56.114` |
+| **Verdict** | True Positive — authorized lab simulation |
+| **Severity** | High (level 12) — SYSTEM shell on a Domain Controller |
+| **Action taken** | Alert validated against the raw events; no containment performed (lab) |
+| **Escalate / close** | **Escalate immediately** — NTDS hashes were dumped and reused: treat as full domain compromise |
+
 | | |
 |---|---|
 | **Target** | Domain Controller `DC-01.corp.local` (Wazuh agent `AD`) |

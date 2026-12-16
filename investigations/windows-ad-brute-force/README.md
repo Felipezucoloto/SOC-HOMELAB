@@ -1,5 +1,15 @@
 # Windows / Active Directory Brute Force Detection and Investigation
 
+## Triage
+
+| | |
+|---|---|
+| **Alert** | `100101` (level 12) — successful NTLM logon for `joao.teste` from `192.168.56.114` (`KALI`) after 30 failures from the same source |
+| **Verdict** | True Positive — authorized lab simulation |
+| **Severity** | High (level 12) |
+| **Action taken** | Alert validated; attacker logon separated from unrelated `Administrador` Kerberos/IPv6 noise; no containment performed (lab) |
+| **Escalate / close** | **Escalate** — likely compromised credential. Ticket version: [`ticket-n1.md`](ticket-n1.md) |
+
 ## 1. Overview
 
 This investigation documents a controlled brute-force simulation against a domain account in the homelab's Active Directory environment.
