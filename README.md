@@ -11,8 +11,8 @@ Hands-on SOC lab where I attack my own Active Directory environment, check wheth
 
 | | |
 |---|---|
-| **Custom Wazuh rules** | 16 ([index](detections/README.md)) — 15 confirmed firing against the real attack |
-| **Sigma rules** | 10, validated with `sigma check` and converted to Splunk ([sigma/](detections/sigma/README.md)) |
+| **Custom Wazuh rules** | 17 ([index](detections/README.md)) — 16 confirmed firing against the real attack |
+| **Sigma rules** | 10, validated with `sigma check` and converted to Splunk SPL with `sigma-cli` (conversions only, not run in a Splunk instance) ([sigma/](detections/sigma/README.md)) |
 | **Documented investigations** | 12 (below) |
 | **ATT&CK techniques covered** | Brute Force, Valid Accounts, PowerShell, Account Creation, Log Clearing, Scheduled Task, Service, Run Key, Defender Tampering, Kerberoasting, Password Spraying, Pass-the-Hash |
 
@@ -78,7 +78,7 @@ Things the lab taught me that you don't get from reading about detections:
 
 ## 🧰 Tools
 
-Wazuh · Sigma (`sigma-cli`, pySigma) · Splunk SPL (conversions) · Sysmon · PowerShell · Active Directory · Kali Linux · Impacket · Hydra · NetExec · Wireshark · VirtualBox
+Wazuh · Sigma (`sigma-cli`, pySigma) · Splunk SPL (Sigma conversions) · Sysmon · PowerShell · Active Directory · Kali Linux · Impacket · Hydra · NetExec · Wireshark · VirtualBox
 
 ## 🗺️ Roadmap
 
