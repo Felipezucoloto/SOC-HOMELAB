@@ -1,5 +1,15 @@
 # Registry Run Key Persistence — Detection and Investigation
 
+## Triage
+
+| | |
+|---|---|
+| **Alert** | `100151` (level 13) — Run key `OneDriveUpdate` set to `powershell.exe -w hidden -c whoami` by `CORP\Administrador` on `windows2` |
+| **Verdict** | True Positive — authorized lab simulation |
+| **Severity** | High (level 13) |
+| **Action taken** | Positive and negative tests validated (`LabNotepad` stayed at 100150, level 7); no containment performed (lab) |
+| **Escalate / close** | **Escalate** — persistence with hidden PowerShell under a masquerading name |
+
 ## 1. Overview
 
 Values under `...\CurrentVersion\Run` are executed at every user logon. Attackers add a value with a name that imitates legitimate software (here `OneDriveUpdate`, next to the real `OneDriveSetup`) pointing to a hidden PowerShell command.

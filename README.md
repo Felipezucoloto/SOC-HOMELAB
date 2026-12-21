@@ -18,6 +18,8 @@ Hands-on SOC lab where I attack my own Active Directory environment, check wheth
 
 ## 🔎 Investigations
 
+Each case opens with a 5-line **triage block** (alert, verdict, severity, action taken, escalate/close), the way a tier-1 analyst would record it. Severity follows the Wazuh rule level: Low 0–6, Medium 7–11, High 12–14, Critical 15. The [Windows / AD Brute Force](investigations/windows-ad-brute-force/ticket-n1.md) case is also written as a full **N1 ticket**.
+
 | Case | Target | Key finding | ATT&CK |
 |---|---|---|---|
 | [SSH Brute Force](investigations/brute-force/README.md) | Ubuntu Server (SSH) | 3,144 authentication failures from a single source, detected by native Wazuh rules | T1110.001 |
