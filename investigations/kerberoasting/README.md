@@ -1,5 +1,15 @@
 # Kerberoasting Detection
 
+## Triage
+
+| | |
+|---|---|
+| **Alert** | `100171` (level 14) — service ticket requested for honeypot SPN `svc.sql` by `joao.teste` from `192.168.56.114` |
+| **Verdict** | True Positive — authorized lab simulation |
+| **Severity** | High (level 14) |
+| **Action taken** | Alert validated against the raw events; no containment performed (lab) |
+| **Escalate / close** | **Escalate** — treat `joao.teste` and the source IP as compromised; service account passwords need resetting |
+
 | | |
 |---|---|
 | **Target** | Domain Controller `DC-01.corp.local` (Wazuh agent `AD`) |

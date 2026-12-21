@@ -1,5 +1,15 @@
 # PowerShell Invoke-Expression Detection
 
+## Triage
+
+| | |
+|---|---|
+| **Alert** | `100112` (level 12) — `Invoke-Expression` running a Base64-decoded script block (4104) on `windows2` |
+| **Verdict** | True Positive — authorized lab simulation |
+| **Severity** | High (level 12) |
+| **Action taken** | Benign (`100111`, level 6) and malicious (`100112`) tests validated; no containment performed (lab) |
+| **Escalate / close** | **Escalate** — decoded code executed in memory; N2 to confirm what ran and what launched PowerShell |
+
 ## 1. Overview
 
 This case documents building a detection for PowerShell code executed through `Invoke-Expression` (`IEX`), a technique widely used by attackers to run code that is downloaded or decoded at runtime.

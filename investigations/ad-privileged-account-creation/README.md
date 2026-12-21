@@ -1,5 +1,15 @@
 # New Account Added to Domain Admins — Detection and Investigation
 
+## Triage
+
+| | |
+|---|---|
+| **Alert** | `100120` (level 14) — `administrador` created `svc.backup3` and added it to Domain Admins (SID …-512) within 10 min on `DC-01` |
+| **Verdict** | True Positive — authorized lab simulation |
+| **Severity** | High (level 14) |
+| **Action taken** | Correlation validated against native 60109 (4720) + 60159 (4728); test accounts removed after the exercise |
+| **Escalate / close** | **Escalate** — privileged group change: confirm a change ticket and check the operator session (`subjectLogonId 0x15E880F`) |
+
 ## 1. Overview
 
 Attackers who gain administrative access to a domain often create a new account and add it to a privileged group to keep access (persistence). This case builds a correlation detection for that sequence on the Domain Controller.

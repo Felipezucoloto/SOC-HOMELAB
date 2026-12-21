@@ -1,5 +1,15 @@
 # SSH Brute Force Attack Detection and Investigation
 
+## Triage
+
+| | |
+|---|---|
+| **Alert** | Native `5760` (level 5) — 3,144 SSH authentication failures from `192.168.56.113` against agent `LINUX-SSH` |
+| **Verdict** | True Positive — authorized lab simulation |
+| **Severity** | Low (level 5 per event; level of the correlated brute-force alert not recorded) |
+| **Action taken** | Source IP identified from the alert JSON; no containment performed (lab) |
+| **Escalate / close** | **Not decided** — a successful SSH login from the source was not checked in this case; close only after ruling it out, escalate if found |
+
 ## 1. Overview
 
 This investigation documents a controlled SSH brute-force simulation performed in a cybersecurity homelab environment.

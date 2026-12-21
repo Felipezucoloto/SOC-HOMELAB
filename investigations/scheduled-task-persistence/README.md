@@ -1,5 +1,15 @@
 # Scheduled Task Persistence — Detection and Investigation
 
+## Triage
+
+| | |
+|---|---|
+| **Alert** | `100141` (level 13) — task `WindowsUpdateCheck` runs hidden PowerShell as SYSTEM at every logon, created by `Administrador` on `DESKTOP-VR0EOHC` |
+| **Verdict** | True Positive — authorized lab simulation |
+| **Severity** | High (level 13) |
+| **Action taken** | Positive and negative tests validated (`AbrirNotas` stayed at 60228, level 4); no containment performed (lab) |
+| **Escalate / close** | **Escalate** — SYSTEM persistence with hidden PowerShell under a masquerading name |
+
 ## 1. Overview
 
 Scheduled tasks are one of the most common persistence mechanisms on Windows: a task that runs a hidden PowerShell command at every logon, as SYSTEM, survives reboots and blends in with legitimate tasks — especially when given a harmless name.
